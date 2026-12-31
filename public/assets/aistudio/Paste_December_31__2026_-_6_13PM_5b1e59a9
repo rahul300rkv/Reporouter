@@ -1,0 +1,1143 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Repo Router — Explore, Compare &amp; Understand GitHub Repositories</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="86f5959ce8fe860f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2563EB',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EEF0FF',
+        'on-primary-container': '#00174B',
+        'secondary': '#F97316',
+        'on-secondary': '#111827',
+        'secondary-container': '#FFEDE6',
+        'on-secondary-container': '#341100',
+        'surface': '#FFFDF8',
+        'on-surface': '#111827',
+        'surface-container-low': '#F7F4EC',
+        'on-surface-container-low': '#111827',
+        'surface-container': '#EFEAE0',
+        'on-surface-container': '#111827',
+        'surface-container-high': '#E6E0D4',
+        'on-surface-container-high': '#111827',
+        'surface-ink': '#111827',
+        'on-surface-ink': '#FFFDF8',
+        'on-surface-variant': '#4B5563',
+        'outline': '#D6D0C4',
+        'outline-variant': '#E5E0D5',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Albert Sans"', 'sans-serif'],
+        'headline': ['"Albert Sans"', 'sans-serif'],
+        'title': ['"Albert Sans"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .drafting-grid {
+      background-image:
+        linear-gradient(to right, rgba(17, 24, 39, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(17, 24, 39, 0.04) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+    @keyframes caret-blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .terminal-caret {
+      animation: caret-blink 1.1s steps(1, end) infinite;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Sticky Hairline-Ruled Top Bar -->
+    <header class="sticky top-0 z-40 bg-surface border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+        <a href="#" class="inline-flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+          <span class="w-8 h-8 rounded bg-surface-ink text-on-surface-ink inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">alt_route</span>
+          </span>
+          <span class="font-headline text-title-lg tracking-tight text-on-surface" data-design-text-token="title-lg">REPO<span class="text-primary">ROUTER</span></span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-lg">
+          <a href="#tool" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Tool</a>
+          <a href="#platforms" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Tools</a>
+          <a href="#guides" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Guides</a>
+          <a href="#compare" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Compare</a>
+          <a href="#why" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">About</a>
+          <a href="#faq" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">FAQ</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="#tool" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span data-design-text-token="label-lg">Open Tool</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- Hero Section: Split Desktop Window Workspace over Drafting Grid -->
+      <section class="drafting-grid border-b border-outline-variant py-gutter-xl lg:py-section">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+          <!-- Left Editorial Column -->
+          <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+            <div class="inline-flex items-center gap-gutter-sm self-start px-gutter-md py-gutter-xs rounded-full bg-surface-container-low border border-outline-variant">
+              <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">bolt</span>
+              <span class="font-label text-label-sm uppercase text-on-surface" data-design-text-token="label-sm">Free · No signup · Runs in your browser</span>
+            </div>
+
+            <div class="flex flex-col gap-gutter-md">
+              <h1 class="font-headline text-display-lg-mobile lg:text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">
+                Explore Any Public GitHub Repository: <span class="text-primary">Structure, Architecture &amp; Changes</span>
+              </h1>
+              <p class="font-body text-body-lg text-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-lg">
+                Browse repository files and metadata, inspect maintenance signals, compare projects and revisions, and open optional documentation or diagram tools. No account needed for public repositories.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-md">
+              <a href="#tool" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-secondary text-on-secondary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-secondary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+                <span data-design-text-token="label-lg">Try Repo Router</span>
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_downward</span>
+              </a>
+
+              <a href="#how-it-works" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-surface border border-outline-variant text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span data-design-text-token="label-lg">Learn How It Works</span>
+              </a>
+            </div>
+
+            <div class="pt-gutter-md border-t border-outline-variant flex flex-col gap-gutter-sm">
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                New to GitHub projects? Read the <a href="#guides" class="text-primary underline underline-offset-4">GitHub repository structure guide</a> or see our <a href="#faq" class="text-primary underline underline-offset-4">editorial standards</a>.
+              </p>
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <span class="px-gutter-sm py-gutter-xs rounded-sm bg-surface border border-outline-variant font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">github.com/owner/repo</span>
+                <span class="material-symbols-outlined text-title-md text-on-surface-variant" aria-hidden="true">arrow_forward</span>
+                <span class="px-gutter-sm py-gutter-xs rounded-sm bg-primary-container border border-primary text-on-primary-container font-mono text-mono-sm" data-design-text-token="mono-sm">gitmcp.io</span>
+                <span class="px-gutter-sm py-gutter-xs rounded-sm bg-surface border border-outline-variant font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">deepwiki.com</span>
+                <span class="px-gutter-sm py-gutter-xs rounded-sm bg-surface border border-outline-variant font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">gitingest.com</span>
+                <span class="px-gutter-sm py-gutter-xs rounded-sm bg-surface border border-outline-variant font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">uithub.com</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Interactive URL Router Workbench Window -->
+          <div id="tool" class="lg:col-span-6 bg-surface border border-outline rounded-md overflow-hidden">
+            <div class="px-gutter-lg py-gutter-md bg-surface-container-low border-b border-outline-variant flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">terminal</span>
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">The Tool · Apna repo yahan route karo</span>
+              </div>
+              <button type="button" id="surprise-btn" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-surface border border-outline-variant font-label text-label-sm text-on-surface hover:border-primary transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-title-md text-secondary" aria-hidden="true">casino</span>
+                <span data-design-text-token="label-sm">Surprise me</span>
+              </button>
+            </div>
+
+            <div class="p-gutter-lg flex flex-col gap-gutter-md">
+              <!-- Input -->
+              <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Repository URL</span>
+                <div class="relative flex items-center">
+                  <span class="material-symbols-outlined absolute left-3 text-on-surface-variant text-title-lg" aria-hidden="true">link</span>
+                  <input id="repo-url-input" type="url" value="https://github.com/vercel/next.js" placeholder="https://github.com/owner/repo" inputmode="url" class="w-full pl-10 pr-gutter-md py-gutter-sm rounded bg-surface-container-low border border-outline-variant font-mono text-mono-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary">
+                </div>
+              </label>
+
+              <!-- Destination Selector -->
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Destination</span>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm" role="radiogroup" aria-label="Destination tool">
+                  <button type="button" data-dest="mcp" data-domain="gitmcp.io" class="dest-btn px-gutter-sm py-gutter-sm rounded border border-primary bg-primary-container text-on-primary-container text-left flex flex-col gap-gutter-xs transition-colors duration-state-change ease-state-change">
+                    <span class="font-label text-label-sm" data-design-text-token="label-sm">MCP Server</span>
+                    <span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">gitmcp.io</span>
+                  </button>
+                  <button type="button" data-dest="tree" data-domain="gitingest.com" class="dest-btn px-gutter-sm py-gutter-sm rounded border border-outline-variant bg-surface text-on-surface text-left flex flex-col gap-gutter-xs hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+                    <span class="font-label text-label-sm" data-design-text-token="label-sm">Dir Tree</span>
+                    <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">gitingest.com</span>
+                  </button>
+                  <button type="button" data-dest="deepwiki" data-domain="deepwiki.com" class="dest-btn px-gutter-sm py-gutter-sm rounded border border-outline-variant bg-surface text-on-surface text-left flex flex-col gap-gutter-xs hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+                    <span class="font-label text-label-sm" data-design-text-token="label-sm">DeepWiki</span>
+                    <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">deepwiki.com</span>
+                  </button>
+                  <button type="button" data-dest="uithub" data-domain="uithub.com" class="dest-btn px-gutter-sm py-gutter-sm rounded border border-outline-variant bg-surface text-on-surface text-left flex flex-col gap-gutter-xs hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+                    <span class="font-label text-label-sm" data-design-text-token="label-sm">UIthub</span>
+                    <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">uithub.com</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Live Transformation Diff Preview -->
+              <div class="rounded bg-surface-ink text-on-surface-ink p-gutter-md flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-sm pb-gutter-xs border-b border-outline">
+                  <span class="font-label text-label-sm text-surface-container" data-design-text-token="label-sm">Transformation Preview</span>
+                  <button type="button" id="copy-route-btn" class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-surface-container hover:text-on-surface-ink">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">content_copy</span>
+                    <span data-design-text-token="label-sm">Copy</span>
+                  </button>
+                </div>
+                <div class="font-mono text-mono-sm flex items-center gap-gutter-sm text-surface-container">
+                  <span class="text-secondary">-</span>
+                  <span id="diff-source" class="truncate">https://github.com/vercel/next.js</span>
+                </div>
+                <div class="font-mono text-mono-md flex items-center gap-gutter-sm text-on-surface-ink">
+                  <span class="text-success-container">+</span>
+                  <span id="diff-target" class="truncate">https://gitmcp.io/vercel/next.js</span>
+                  <span class="inline-block w-2 h-4 bg-secondary terminal-caret" aria-hidden="true"></span>
+                </div>
+              </div>
+
+              <!-- README Badge & Actions -->
+              <div class="p-gutter-sm rounded bg-surface-container-low border border-outline-variant flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm min-w-0">
+                  <span class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-ink text-on-surface-ink font-mono text-mono-sm shrink-0" data-design-text-token="mono-sm">README Badge</span>
+                  <span class="font-body text-body-sm text-on-surface-variant truncate" data-design-text-token="body-sm">Open in RepoRouter deep-link pre-filled</span>
+                </div>
+                <button type="button" id="copy-badge-btn" class="px-gutter-sm py-gutter-xs rounded-sm bg-surface border border-outline-variant font-label text-label-sm text-on-surface hover:border-primary shrink-0">
+                  <span data-design-text-token="label-sm">Copy MD</span>
+                </button>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-xs">
+                <div class="flex items-center gap-gutter-xs">
+                  <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-surface border border-outline-variant font-label text-label-sm text-on-surface hover:bg-surface-container-low">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">share</span>
+                    <span data-design-text-token="label-sm">Share</span>
+                  </button>
+                  <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-surface border border-outline-variant font-label text-label-sm text-on-surface hover:bg-surface-container-low">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">qr_code</span>
+                    <span data-design-text-token="label-sm">QR</span>
+                  </button>
+                </div>
+
+                <a id="run-route-link" href="#explorer" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg hover:bg-on-primary-container transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-lg">Run Route ↵</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Explore by Task Bento Strip -->
+      <section class="border-b border-outline-variant bg-surface-container-low py-gutter-lg">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-md">
+            <h2 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Explore by task</h2>
+            <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">5 core workflows</span>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-gutter-sm items-stretch">
+            <a href="#explorer" data-jump-tab="files" class="h-full p-gutter-md rounded bg-surface border border-outline-variant flex items-center gap-gutter-sm hover:border-primary transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">folder_open</span>
+              <div class="flex flex-col">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">File Explorer</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Repository tree</span>
+              </div>
+            </a>
+            <a href="#explorer" data-jump-tab="arch" class="h-full p-gutter-md rounded bg-surface border border-outline-variant flex items-center gap-gutter-sm hover:border-primary transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">account_tree</span>
+              <div class="flex flex-col">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Architecture</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Import evidence</span>
+              </div>
+            </a>
+            <a href="#explorer" data-jump-tab="compare" class="h-full p-gutter-md rounded bg-surface border border-outline-variant flex items-center gap-gutter-sm hover:border-primary transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">compare_arrows</span>
+              <div class="flex flex-col">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Compare Repos</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Repos &amp; branches</span>
+              </div>
+            </a>
+            <a href="#explorer" data-jump-tab="health" class="h-full p-gutter-md rounded bg-surface border border-outline-variant flex items-center gap-gutter-sm hover:border-primary transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">fact_check</span>
+              <div class="flex flex-col">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Health Signals</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Maintenance checks</span>
+              </div>
+            </a>
+            <a href="#explorer" data-jump-tab="workspace" class="h-full p-gutter-md rounded bg-surface border border-outline-variant flex items-center gap-gutter-sm hover:border-primary transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">bookmark</span>
+              <div class="flex flex-col">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">My Workspace</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Local bookmarks</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Why Repo Router -->
+      <section id="why" class="border-b border-outline-variant py-gutter-xl lg:py-section">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg flex flex-col gap-gutter-xl">
+          <div class="max-w-2xl flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-sm uppercase text-primary" data-design-text-token="label-sm">Why Repo Router</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+              Explore GitHub repositories without cloning
+            </h2>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Use Repo Router to inspect file trees, project metadata, architecture clues and maintenance signals, then compare public GitHub projects or branch changes. URL shortcuts remain optional.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full p-gutter-lg rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-sm">
+              <span class="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">bolt</span>
+              <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">One-click conversion</h3>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                Link paste karo, destination chuno, &#34;Run Route&#34; dabao — koi manual URL editing nahi karni padti.
+              </p>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full p-gutter-lg rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-sm">
+              <span class="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">smart_toy</span>
+              <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">AI-ready repositories</h3>
+              <p class="font-body text-body-md text-on-surface-variant text-balance" data-design-text-token="body-md">
+                Claude, Cursor aur doosre AI coding assistants ke liye repository ko turant consumable format mein le jao.
+              </p>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full p-gutter-lg rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-sm">
+              <span class="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">lock</span>
+              <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Repository exploration</h3>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                URL conversion browser mein hota hai; files GitHub API aur docs Netlify Functions se load hote hain.
+              </p>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full p-gutter-lg rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-sm">
+              <span class="material-symbols-outlined text-headline-md text-secondary" aria-hidden="true">rocket_launch</span>
+              <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Zero signup</h3>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                Koi account, koi email, koi password nahi. Open karo aur seedha use karo.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Repository Explorer Workbench -->
+      <section id="explorer" class="border-b border-outline-variant bg-surface-container-low py-gutter-xl lg:py-section">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg flex flex-col gap-gutter-lg">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm uppercase text-primary" data-design-text-token="label-sm">Repository Explorer · public GitHub repositories</span>
+              <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface" data-design-text-token="headline-lg">
+                Inspect <span id="explorer-repo-name" class="font-mono text-primary">vercel/next.js</span>
+              </h2>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span class="px-gutter-sm py-gutter-xs rounded-sm bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Ready</span>
+              <a href="https://github.com/vercel/next.js" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-surface border border-outline-variant font-label text-label-sm text-on-surface hover:border-primary">
+                <span data-design-text-token="label-sm">Open on GitHub ↗</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="bg-surface border border-outline-variant rounded-md overflow-hidden">
+            <!-- Tabs Header -->
+            <div role="tablist" aria-label="Repository Explorer views" class="flex flex-wrap items-center gap-gutter-xs p-gutter-sm bg-surface-container-low border-b border-outline-variant">
+              <button role="tab" type="button" data-explorer-tab="overview" aria-selected="true" class="explorer-tab px-gutter-md py-gutter-xs rounded-sm bg-primary text-on-primary font-label text-label-sm">Overview</button>
+              <button role="tab" type="button" data-explorer-tab="health" aria-selected="false" class="explorer-tab px-gutter-md py-gutter-xs rounded-sm bg-surface text-on-surface-variant font-label text-label-sm hover:text-on-surface">Health</button>
+              <button role="tab" type="button" data-explorer-tab="arch" aria-selected="false" class="explorer-tab px-gutter-md py-gutter-xs rounded-sm bg-surface text-on-surface-variant font-label text-label-sm hover:text-on-surface">Architecture Evidence</button>
+              <button role="tab" type="button" data-explorer-tab="compare" aria-selected="false" class="explorer-tab px-gutter-md py-gutter-xs rounded-sm bg-surface text-on-surface-variant font-label text-label-sm hover:text-on-surface">Compare &amp; Changes</button>
+              <button role="tab" type="button" data-explorer-tab="context" aria-selected="false" class="explorer-tab px-gutter-md py-gutter-xs rounded-sm bg-surface text-on-surface-variant font-label text-label-sm hover:text-on-surface">AI Context Builder</button>
+              <button role="tab" type="button" data-explorer-tab="files" aria-selected="false" class="explorer-tab px-gutter-md py-gutter-xs rounded-sm bg-surface text-on-surface-variant font-label text-label-sm hover:text-on-surface">Files &amp; Digest</button>
+              <button role="tab" type="button" data-explorer-tab="workspace" aria-selected="false" class="explorer-tab px-gutter-md py-gutter-xs rounded-sm bg-surface text-on-surface-variant font-label text-label-sm hover:text-on-surface">My Workspace</button>
+            </div>
+
+            <!-- Panel: Overview -->
+            <div data-explorer-panel="overview" class="p-gutter-lg grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg">
+              <div class="lg:col-span-2 flex flex-col gap-gutter-md">
+                <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Raw GitHub repository facts</h3>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                  Repository facts come from GitHub metadata and a public file tree. File and framework detection are filename-based, not verified code semantics. Large trees may be partial.
+                </p>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm">
+                  <div class="p-gutter-md rounded bg-surface-container-low border border-outline-variant">
+                    <span class="font-label text-label-sm text-on-surface-variant block">Primary Language</span>
+                    <span class="font-title text-title-md text-on-surface tabular-nums">TypeScript</span>
+                  </div>
+                  <div class="p-gutter-md rounded bg-surface-container-low border border-outline-variant">
+                    <span class="font-label text-label-sm text-on-surface-variant block">License</span>
+                    <span class="font-title text-title-md text-on-surface tabular-nums">MIT</span>
+                  </div>
+                  <div class="p-gutter-md rounded bg-surface-container-low border border-outline-variant">
+                    <span class="font-label text-label-sm text-on-surface-variant block">Default Branch</span>
+                    <span class="font-mono text-mono-md text-on-surface">canary</span>
+                  </div>
+                  <div class="p-gutter-md rounded bg-surface-container-low border border-outline-variant">
+                    <span class="font-label text-label-sm text-on-surface-variant block">Manifests</span>
+                    <span class="font-mono text-mono-md text-on-surface">package.json</span>
+                  </div>
+                </div>
+              </div>
+              <div class="p-gutter-md rounded bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-sm">
+                <h4 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Verified GitHub URL Tricks</h4>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                  Open the same public repository in popular tools. External availability, compatibility and sign-in can vary.
+                </p>
+                <div class="flex flex-col gap-gutter-xs pt-gutter-xs">
+                  <span class="font-mono text-mono-sm text-primary">gitmcp.io/vercel/next.js ↗</span>
+                  <span class="font-mono text-mono-sm text-primary">deepwiki.com/vercel/next.js ↗</span>
+                  <span class="font-mono text-mono-sm text-primary">gitingest.com/vercel/next.js ↗</span>
+                  <span class="font-mono text-mono-sm text-primary">uithub.com/vercel/next.js ↗</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel: Health -->
+            <div data-explorer-panel="health" hidden class="p-gutter-lg flex flex-col gap-gutter-md">
+              <h3 class="font-title text-title-lg text-on-surface">Evidence-based maintenance signals</h3>
+              <p class="font-body text-body-md text-on-surface-variant max-w-prose">
+                Evidence-based maintenance signals from GitHub metadata and observed repository filenames. These are not security scan results, vulnerability assessments, or quality certifications.
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+                <div class="p-gutter-md rounded bg-surface-container-low border border-outline-variant">
+                  <span class="font-label text-label-sm text-success block">README.md</span>
+                  <span class="font-body text-body-sm text-on-surface-variant">Present at root</span>
+                </div>
+                <div class="p-gutter-md rounded bg-surface-container-low border border-outline-variant">
+                  <span class="font-label text-label-sm text-success block">CONTRIBUTING.md</span>
+                  <span class="font-body text-body-sm text-on-surface-variant">Contribution guide detected</span>
+                </div>
+                <div class="p-gutter-md rounded bg-surface-container-low border border-outline-variant">
+                  <span class="font-label text-label-sm text-success block">.github/workflows</span>
+                  <span class="font-body text-body-sm text-on-surface-variant">CI automation observed</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel: Architecture Evidence -->
+            <div data-explorer-panel="arch" hidden class="p-gutter-lg flex flex-col gap-gutter-md">
+              <h3 class="font-title text-title-lg text-on-surface">Architecture Evidence &amp; GitDiagram</h3>
+              <p class="font-body text-body-md text-on-surface-variant max-w-prose">
+                Inspect a limited sample of public JavaScript, TypeScript and Python source files and identify relative imports that resolve to files in GitHub. Unlike AI-inferred edges, each link is backed by an observed import statement.
+              </p>
+              <div class="flex flex-wrap gap-gutter-sm">
+                <button type="button" class="px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg">Inspect source relationships</button>
+                <button type="button" class="px-gutter-md py-gutter-sm rounded bg-surface border border-outline-variant font-label text-label-lg text-on-surface">Load GitDiagram ↗</button>
+              </div>
+            </div>
+
+            <!-- Panel: Compare & Changes -->
+            <div data-explorer-panel="compare" hidden class="p-gutter-lg grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-sm">
+                <h3 class="font-title text-title-lg text-on-surface">Compare two public repositories</h3>
+                <p class="font-body text-body-sm text-on-surface-variant">Compare GitHub metadata, primary languages, licenses and common dependency manifest filenames.</p>
+                <input type="text" placeholder="facebook/react or URL" class="px-gutter-md py-gutter-sm rounded bg-surface-container-low border border-outline-variant font-mono text-mono-sm">
+                <button type="button" class="self-start px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-sm">Compare repositories</button>
+              </div>
+              <div class="flex flex-col gap-gutter-sm">
+                <h3 class="font-title text-title-lg text-on-surface">What changed between branches or tags?</h3>
+                <p class="font-body text-body-sm text-on-surface-variant">Compare two revision names in the currently opened repository.</p>
+                <div class="grid grid-cols-2 gap-gutter-sm">
+                  <input type="text" placeholder="Base branch or tag" class="px-gutter-md py-gutter-sm rounded bg-surface-container-low border border-outline-variant font-mono text-mono-sm">
+                  <input type="text" placeholder="Head branch or tag" class="px-gutter-md py-gutter-sm rounded bg-surface-container-low border border-outline-variant font-mono text-mono-sm">
+                </div>
+                <button type="button" class="self-start px-gutter-md py-gutter-sm rounded bg-surface border border-outline-variant font-label text-label-sm text-on-surface">Inspect changes</button>
+              </div>
+            </div>
+
+            <!-- Panel: AI Context Builder -->
+            <div data-explorer-panel="context" hidden class="p-gutter-lg flex flex-col gap-gutter-md">
+              <h3 class="font-title text-title-lg text-on-surface">Smart AI Context Builder</h3>
+              <p class="font-body text-body-md text-on-surface-variant max-w-prose">
+                Choose an analysis goal and selected public source files. Ranking uses path/name heuristics rather than an AI model. Selected sources are capped at 12 files and 60 KiB per file.
+              </p>
+              <div class="flex flex-wrap gap-gutter-xs">
+                <span class="px-gutter-sm py-gutter-xs rounded-sm bg-primary-container text-on-primary-container font-label text-label-sm">Understand the project</span>
+                <span class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-low border border-outline-variant font-label text-label-sm">Install and run</span>
+                <span class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-low border border-outline-variant font-label text-label-sm">Understand APIs</span>
+                <span class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-low border border-outline-variant font-label text-label-sm">Find authentication flow</span>
+                <span class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-low border border-outline-variant font-label text-label-sm">Prepare a bug fix</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <span class="font-label text-label-sm text-on-surface-variant">Token budget:</span>
+                <span class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-low font-mono text-mono-sm">4,000</span>
+                <span class="px-gutter-sm py-gutter-xs rounded-sm bg-primary text-on-primary font-mono text-mono-sm">8,000</span>
+                <span class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-low font-mono text-mono-sm">16,000</span>
+                <span class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-low font-mono text-mono-sm">32,000</span>
+              </div>
+            </div>
+
+            <!-- Panel: Files & Digest -->
+            <div data-explorer-panel="files" hidden class="p-gutter-lg flex flex-col gap-gutter-md">
+              <h3 class="font-title text-title-lg text-on-surface">Files &amp; Plain-Text Digest</h3>
+              <p class="font-body text-body-md text-on-surface-variant max-w-prose">
+                Create a limited plain-text snapshot from eligible files. Generated, binary, potentially sensitive, and oversized files are excluded. No files are executed.
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+                <input type="text" placeholder="Include patterns (e.g. src/**, README.md)" class="px-gutter-md py-gutter-sm rounded bg-surface-container-low border border-outline-variant font-mono text-mono-sm">
+                <input type="text" placeholder="Additional exclude patterns" class="px-gutter-md py-gutter-sm rounded bg-surface-container-low border border-outline-variant font-mono text-mono-sm">
+              </div>
+              <button type="button" class="self-start px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-sm">Generate digest</button>
+            </div>
+
+            <!-- Panel: My Workspace -->
+            <div data-explorer-panel="workspace" hidden class="p-gutter-lg flex flex-col gap-gutter-md">
+              <h3 class="font-title text-title-lg text-on-surface">My Repository Workspace</h3>
+              <p class="font-body text-body-md text-on-surface-variant max-w-prose">
+                Save public repository bookmarks and private notes in your browser&#39;s local storage. No account, remote synchronization, or server storage.
+              </p>
+              <textarea rows="2" placeholder="Your note for the current repository (max 2,000 characters)" class="w-full px-gutter-md py-gutter-sm rounded bg-surface-container-low border border-outline-variant font-body text-body-sm"></textarea>
+              <div class="flex flex-wrap gap-gutter-sm">
+                <button type="button" class="px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-sm">Save repository &amp; note</button>
+                <button type="button" class="px-gutter-md py-gutter-sm rounded bg-surface border border-outline-variant font-label text-label-sm">Export workspace JSON</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- How It Works -->
+      <section id="how-it-works" class="border-b border-outline-variant py-gutter-xl lg:py-section">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm uppercase text-primary" data-design-text-token="label-sm">How It Works</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface" data-design-text-token="headline-lg">
+              How to explore a public repository
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+            <div class="p-gutter-lg rounded-md bg-surface border border-outline-variant flex flex-col gap-gutter-sm">
+              <span class="font-mono text-mono-md text-primary tabular-nums">Step 1</span>
+              <h3 class="font-title text-title-lg text-on-surface">Paste GitHub URL</h3>
+              <p class="font-body text-body-md text-on-surface-variant">Apni repository ka link input box mein daalo — koi formatting zaroorat nahi.</p>
+            </div>
+            <div class="p-gutter-lg rounded-md bg-surface border border-outline-variant flex flex-col gap-gutter-sm">
+              <span class="font-mono text-mono-md text-primary tabular-nums">Step 2</span>
+              <h3 class="font-title text-title-lg text-on-surface">Choose Destination</h3>
+              <p class="font-body text-body-md text-on-surface-variant">MCP Server, Dir Tree, DeepWiki ya UIthub mein se apni need ke hisaab se select karo.</p>
+            </div>
+            <div class="p-gutter-lg rounded-md bg-surface border border-outline-variant flex flex-col gap-gutter-sm">
+              <span class="font-mono text-mono-md text-primary tabular-nums">Step 3</span>
+              <h3 class="font-title text-title-lg text-on-surface">Preview Transformation</h3>
+              <p class="font-body text-body-md text-on-surface-variant">Live diff mein dekho URL kaise badal raha hai, aur badge ya QR bhi generate kar lo.</p>
+            </div>
+            <div class="p-gutter-lg rounded-md bg-surface border border-outline-variant flex flex-col gap-gutter-sm">
+              <span class="font-mono text-mono-md text-primary tabular-nums">Step 4</span>
+              <h3 class="font-title text-title-lg text-on-surface">Open AI Tool</h3>
+              <p class="font-body text-body-md text-on-surface-variant">&#34;Run Route&#34; dabao — destination inline load ho jaata hai, ya naye tab mein khol lo.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Supported Platforms -->
+      <section id="platforms" class="border-b border-outline-variant bg-surface-container-low py-gutter-xl lg:py-section">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm uppercase text-primary" data-design-text-token="label-sm">Supported Platforms</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface" data-design-text-token="headline-lg">
+              Optional third-party destinations
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full p-gutter-lg rounded-md bg-surface border border-outline-variant flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between">
+                  <span class="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">hub</span>
+                  <span class="font-mono text-mono-sm text-primary">gitmcp.io</span>
+                </div>
+                <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">GitMCP</h3>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                  Repository ko ek MCP server mein badalta hai jise Claude ya Cursor jaise AI assistants tool ke through query kar sakte hain.
+                </p>
+              </div>
+              <footer class="pt-gutter-sm border-t border-outline-variant flex flex-wrap gap-gutter-xs">
+                <span class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-low font-label text-label-sm text-on-surface">MCP server</span>
+                <span class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-low font-label text-label-sm text-on-surface">Claude · Cursor</span>
+              </footer>
+            </article>
+
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full p-gutter-lg rounded-md bg-surface border border-outline-variant flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between">
+                  <span class="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">auto_awesome</span>
+                  <span class="font-mono text-mono-sm text-primary">deepwiki.com</span>
+                </div>
+                <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">DeepWiki</h3>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                  Repository ke liye AI-generated documentation aur explanations banata hai — naye contributors ke liye onboarding easy ho jaati hai.
+                </p>
+              </div>
+              <footer class="pt-gutter-sm border-t border-outline-variant flex flex-wrap gap-gutter-xs">
+                <span class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-low font-label text-label-sm text-on-surface">AI docs</span>
+                <span class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-low font-label text-label-sm text-on-surface">Onboarding</span>
+              </footer>
+            </article>
+
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full p-gutter-lg rounded-md bg-surface border border-outline-variant flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between">
+                  <span class="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">account_tree</span>
+                  <span class="font-mono text-mono-sm text-primary">gitingest.com</span>
+                </div>
+                <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Gitingest</h3>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                  Poori repository ka directory structure aur file content ek clean, LLM-friendly text format mein deta hai.
+                </p>
+              </div>
+              <footer class="pt-gutter-sm border-t border-outline-variant flex flex-wrap gap-gutter-xs">
+                <span class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-low font-label text-label-sm text-on-surface">Directory tree</span>
+                <span class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-low font-label text-label-sm text-on-surface">LLM-friendly</span>
+              </footer>
+            </article>
+
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full p-gutter-lg rounded-md bg-surface border border-outline-variant flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between">
+                  <span class="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">visibility</span>
+                  <span class="font-mono text-mono-sm text-primary">uithub.com</span>
+                </div>
+                <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">UIthub</h3>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                  Repository ko ek alternate, navigation-friendly view mein present karta hai — bade codebases browse karne ke liye handy.
+                </p>
+              </div>
+              <footer class="pt-gutter-sm border-t border-outline-variant flex flex-wrap gap-gutter-xs">
+                <span class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-low font-label text-label-sm text-on-surface">Alt viewer</span>
+                <span class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-low font-label text-label-sm text-on-surface">Navigation</span>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Compare Matrix -->
+      <section id="compare" class="border-b border-outline-variant py-gutter-xl lg:py-section">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm uppercase text-primary" data-design-text-token="label-sm">Compare</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface" data-design-text-token="headline-lg">
+              GitHub vs GitMCP vs DeepWiki vs Gitingest vs UIthub
+            </h2>
+          </div>
+
+          <div class="w-full overflow-x-auto">
+            <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full rounded-md border border-outline-variant overflow-hidden bg-surface">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-surface-container-low border-b border-outline-variant">
+                  <tr>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface">Feature</th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface">GitHub</th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-primary">GitMCP</th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface">DeepWiki</th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface">Gitingest</th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface">UIthub</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline-variant font-body text-body-sm">
+                  <tr class="bg-surface">
+                    <td class="px-gutter-md py-gutter-sm font-title text-title-md text-on-surface">Purpose</td>
+                    <td class="px-gutter-md py-gutter-sm text-on-surface-variant">Code hosting &amp; collaboration</td>
+                    <td class="px-gutter-md py-gutter-sm text-on-surface">AI tool context via MCP</td>
+                    <td class="px-gutter-md py-gutter-sm text-on-surface-variant">AI-generated documentation</td>
+                    <td class="px-gutter-md py-gutter-sm text-on-surface-variant">Flat text/directory export</td>
+                    <td class="px-gutter-md py-gutter-sm text-on-surface-variant">Alternate code viewer</td>
+                  </tr>
+                  <tr class="bg-surface-container-low">
+                    <td class="px-gutter-md py-gutter-sm font-title text-title-md text-on-surface">AI Support</td>
+                    <td class="px-gutter-md py-gutter-sm text-on-surface-variant">Indirect</td>
+                    <td class="px-gutter-md py-gutter-sm text-on-surface">Native (MCP protocol)</td>
+                    <td class="px-gutter-md py-gutter-sm text-on-surface-variant">Native (AI-written docs)</td>
+                    <td class="px-gutter-md py-gutter-sm text-on-surface-variant">Good (LLM-ready text)</td>
+                    <td class="px-gutter-md py-gutter-sm text-on-surface-variant">Good (LLM-context view)</td>
+                  </tr>
+                  <tr class="bg-surface">
+                    <td class="px-gutter-md py-gutter-sm font-title text-title-md text-on-surface">Documentation</td>
+                    <td class="px-gutter-md py-gutter-sm text-on-surface-variant">Manual README</td>
+                    <td class="px-gutter-md py-gutter-sm text-on-surface">N/A — live querying</td>
+                    <td class="px-gutter-md py-gutter-sm text-on-surface-variant">Auto-generated wiki</td>
+                    <td class="px-gutter-md py-gutter-sm text-on-surface-variant">N/A</td>
+                    <td class="px-gutter-md py-gutter-sm text-on-surface-variant">N/A</td>
+                  </tr>
+                  <tr class="bg-surface-container-low">
+                    <td class="px-gutter-md py-gutter-sm font-title text-title-md text-on-surface">Directory Tree</td>
+                    <td class="px-gutter-md py-gutter-sm text-on-surface-variant">Standard file browser</td>
+                    <td class="px-gutter-md py-gutter-sm text-on-surface">N/A</td>
+                    <td class="px-gutter-md py-gutter-sm text-on-surface-variant">Summarised structure</td>
+                    <td class="px-gutter-md py-gutter-sm text-on-surface-variant">Full plain-text tree</td>
+                    <td class="px-gutter-md py-gutter-sm text-on-surface-variant">Enhanced browser view</td>
+                  </tr>
+                  <tr class="bg-surface">
+                    <td class="px-gutter-md py-gutter-sm font-title text-title-md text-on-surface">Repository Navigation</td>
+                    <td class="px-gutter-md py-gutter-sm text-on-surface-variant">Standard</td>
+                    <td class="px-gutter-md py-gutter-sm text-on-surface">Query-based</td>
+                    <td class="px-gutter-md py-gutter-sm text-on-surface-variant">Guided/explained</td>
+                    <td class="px-gutter-md py-gutter-sm text-on-surface-variant">Text-based</td>
+                    <td class="px-gutter-md py-gutter-sm text-on-surface-variant">Visual/enhanced</td>
+                  </tr>
+                  <tr class="bg-surface-container-low">
+                    <td class="px-gutter-md py-gutter-sm font-title text-title-md text-on-surface">Ease of Use</td>
+                    <td class="px-gutter-md py-gutter-sm text-on-surface-variant">Familiar to all devs</td>
+                    <td class="px-gutter-md py-gutter-sm text-on-surface">Needs MCP-aware client</td>
+                    <td class="px-gutter-md py-gutter-sm text-on-surface-variant">Very easy, read-only</td>
+                    <td class="px-gutter-md py-gutter-sm text-on-surface-variant">Very easy, copy-paste</td>
+                    <td class="px-gutter-md py-gutter-sm text-on-surface-variant">Easy, browser-based</td>
+                  </tr>
+                  <tr class="bg-surface">
+                    <td class="px-gutter-md py-gutter-sm font-title text-title-md text-on-surface">Best Use Case</td>
+                    <td class="px-gutter-md py-gutter-sm text-on-surface-variant">Hosting your own code</td>
+                    <td class="px-gutter-md py-gutter-sm text-on-surface">Connecting Claude/Cursor to a repo</td>
+                    <td class="px-gutter-md py-gutter-sm text-on-surface-variant">Understanding an unfamiliar project</td>
+                    <td class="px-gutter-md py-gutter-sm text-on-surface-variant">Feeding a repo into an LLM prompt</td>
+                    <td class="px-gutter-md py-gutter-sm text-on-surface-variant">Skimming a large codebase</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Who It's For -->
+      <section class="border-b border-outline-variant bg-surface-container-low py-gutter-xl lg:py-section">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm uppercase text-primary" data-design-text-token="label-sm">Who It&#39;s For</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface" data-design-text-token="headline-lg">Use cases</h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md items-stretch">
+            <article class="h-full p-gutter-lg rounded-md bg-surface border border-outline-variant flex flex-col gap-gutter-sm">
+              <span class="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">smart_toy</span>
+              <h3 class="font-title text-title-lg text-on-surface">AI Developers</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">Jab aap Claude ya Cursor jaise assistants ke saath kaam karte ho aur unhe kisi specific repository ka live context dena chahte ho, GitMCP route sabse tez raasta hai.</p>
+            </article>
+            <article class="h-full p-gutter-lg rounded-md bg-surface border border-outline-variant flex flex-col gap-gutter-sm">
+              <span class="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">diversity_3</span>
+              <h3 class="font-title text-title-lg text-on-surface">Open Source Contributors</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">Naye open-source project mein contribute karne se pehle DeepWiki ya Gitingest route se architecture aur key files ka overview minutes mein pa sakte ho.</p>
+            </article>
+            <article class="h-full p-gutter-lg rounded-md bg-surface border border-outline-variant flex flex-col gap-gutter-sm">
+              <span class="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">school</span>
+              <h3 class="font-title text-title-lg text-on-surface">Students</h3>
+              <p class="font-body text-body-sm text-on-surface-variant text-balance">Real-world codebases padhna best learning method hai. UIthub ya Gitingest ka use karke production-grade projects ko structured format mein explore karo.</p>
+            </article>
+            <article class="h-full p-gutter-lg rounded-md bg-surface border border-outline-variant flex flex-col gap-gutter-sm">
+              <span class="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">science</span>
+              <h3 class="font-title text-title-lg text-on-surface">Researchers</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">Multiple repositories compare kar rahe researchers ke liye Gitingest ka text export poora codebase ek searchable document bana deta hai.</p>
+            </article>
+            <article class="h-full p-gutter-lg rounded-md bg-surface border border-outline-variant flex flex-col gap-gutter-sm">
+              <span class="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">rate_review</span>
+              <h3 class="font-title text-title-lg text-on-surface">Code Review</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">Bade pull requests ya unfamiliar repos review karte waqt UIthub ka enhanced view aur DeepWiki ke explanations context switching kam karte hain.</p>
+            </article>
+            <article class="h-full p-gutter-lg rounded-md bg-surface border border-outline-variant flex flex-col gap-gutter-sm">
+              <span class="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">travel_explore</span>
+              <h3 class="font-title text-title-lg text-on-surface">Learning New Repositories</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">Naye team mein join karne par ya legacy project inherit karne par sabse relevant format select karke onboarding time significantly kam karo.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Example Transformations -->
+      <section class="border-b border-outline-variant py-gutter-xl">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm uppercase text-primary" data-design-text-token="label-sm">Examples</span>
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Kuch example transformations</h2>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-sm">
+            <button type="button" data-example-repo="vercel/next.js" data-example-dest="mcp" class="example-btn p-gutter-md rounded bg-surface-container-low border border-outline-variant text-left hover:border-primary transition-colors duration-state-change ease-state-change flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-primary">MCP Server</span>
+              <span class="font-mono text-mono-sm text-on-surface">github.com/vercel/next.js → gitmcp.io/vercel/next.js</span>
+            </button>
+            <button type="button" data-example-repo="facebook/react" data-example-dest="deepwiki" class="example-btn p-gutter-md rounded bg-surface-container-low border border-outline-variant text-left hover:border-primary transition-colors duration-state-change ease-state-change flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-primary">DeepWiki</span>
+              <span class="font-mono text-mono-sm text-on-surface">github.com/facebook/react → deepwiki.com/facebook/react</span>
+            </button>
+            <button type="button" data-example-repo="microsoft/vscode" data-example-dest="tree" class="example-btn p-gutter-md rounded bg-surface-container-low border border-outline-variant text-left hover:border-primary transition-colors duration-state-change ease-state-change flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-primary">Dir Tree</span>
+              <span class="font-mono text-mono-sm text-on-surface">github.com/microsoft/vscode → gitingest.com/microsoft/vscode</span>
+            </button>
+            <button type="button" data-example-repo="tensorflow/tensorflow" data-example-dest="uithub" class="example-btn p-gutter-md rounded bg-surface-container-low border border-outline-variant text-left hover:border-primary transition-colors duration-state-change ease-state-change flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-primary">UIthub</span>
+              <span class="font-mono text-mono-sm text-on-surface">github.com/tensorflow/tensorflow → uithub.com/tensorflow/tensorflow</span>
+            </button>
+            <button type="button" data-example-repo="huggingface/transformers" data-example-dest="tree" class="example-btn p-gutter-md rounded bg-surface-container-low border border-outline-variant text-left hover:border-primary transition-colors duration-state-change ease-state-change flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-primary">Dir Tree</span>
+              <span class="font-mono text-mono-sm text-on-surface">github.com/huggingface/transformers → gitingest.com/huggingface/transformers</span>
+            </button>
+            <button type="button" data-example-repo="supabase/supabase" data-example-dest="uithub" class="example-btn p-gutter-md rounded bg-surface-container-low border border-outline-variant text-left hover:border-primary transition-colors duration-state-change ease-state-change flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-primary">UIthub</span>
+              <span class="font-mono text-mono-sm text-on-surface">github.com/supabase/supabase → uithub.com/supabase/supabase</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq" class="border-b border-outline-variant bg-surface-container-low py-gutter-xl lg:py-section">
+        <div class="max-w-4xl mx-auto px-gutter-md lg:px-gutter-lg flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm uppercase text-primary" data-design-text-token="label-sm">FAQ</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface" data-design-text-token="headline-lg">Aksar Puche Jaane Wale Sawaal</h2>
+          </div>
+
+          <div class="flex flex-col divide-y divide-outline-variant rounded-md border border-outline-variant bg-surface">
+            <details class="p-gutter-lg group" open>
+              <summary class="font-title text-title-md text-on-surface cursor-pointer list-none flex items-center justify-between gap-gutter-md">
+                <span>Repo Router free hai kya, koi signup chahiye?</span>
+                <span class="material-symbols-outlined text-title-lg text-on-surface-variant" aria-hidden="true">expand_more</span>
+              </summary>
+              <p class="font-body text-body-md text-on-surface-variant pt-gutter-sm">
+                Haan, Repo Router bilkul free hai aur koi signup ya login nahi chahiye. GitHub link paste karo aur Repo Router par files, digest aur docs explore karo.
+              </p>
+            </details>
+            <details class="p-gutter-lg group">
+              <summary class="font-title text-title-md text-on-surface cursor-pointer list-none flex items-center justify-between gap-gutter-md">
+                <span>Kya mera code kahin upload ya store hota hai?</span>
+                <span class="material-symbols-outlined text-title-lg text-on-surface-variant" aria-hidden="true">expand_more</span>
+              </summary>
+              <p class="font-body text-body-md text-on-surface-variant pt-gutter-sm">
+                Nahi. Public repository files GitHub API se load hote hain; integrated docs queries Netlify ke through providers ko forward hoti hain.
+              </p>
+            </details>
+            <details class="p-gutter-lg group">
+              <summary class="font-title text-title-md text-on-surface cursor-pointer list-none flex items-center justify-between gap-gutter-md">
+                <span>Model Context Protocol (MCP) kya hai?</span>
+                <span class="material-symbols-outlined text-title-lg text-on-surface-variant" aria-hidden="true">expand_more</span>
+              </summary>
+              <p class="font-body text-body-md text-on-surface-variant pt-gutter-sm">
+                MCP ek open protocol hai jo AI assistants ko external tools, data sources aur documentation ke saath structured tarike se connect karne deta hai — jaise AI ke liye ek USB-C port.
+              </p>
+            </details>
+            <details class="p-gutter-lg group">
+              <summary class="font-title text-title-md text-on-surface cursor-pointer list-none flex items-center justify-between gap-gutter-md">
+                <span>Kya private repos ke saath kaam karega?</span>
+                <span class="material-symbols-outlined text-title-lg text-on-surface-variant" aria-hidden="true">expand_more</span>
+              </summary>
+              <p class="font-body text-body-md text-on-surface-variant pt-gutter-sm">
+                Built-in explorer aur docs public repositories ke liye hain. Private repositories ke liye provider ki documentation dekhein.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- Keep Learning Guides -->
+      <section id="guides" class="border-b border-outline-variant py-gutter-xl lg:py-section">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm uppercase text-primary" data-design-text-token="label-sm">Keep Learning</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface" data-design-text-token="headline-lg">GitHub repository structure &amp; guides</h2>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+            <a href="#tool" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full p-gutter-md rounded-md bg-surface border border-outline-variant flex flex-col justify-between gap-gutter-sm hover:border-primary hover:bg-primary-container transition-colors duration-state-change ease-state-change">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-primary">Guide · 6 min</span>
+                <h3 class="font-title text-title-md text-on-surface">What is MCP?</h3>
+                <p class="font-body text-body-sm text-on-surface-variant">Model Context Protocol explained: clients, servers, tools, resources and prompts.</p>
+              </div>
+              <span class="font-label text-label-sm text-primary">Read guide →</span>
+            </a>
+
+            <a href="#tool" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full p-gutter-md rounded-md bg-surface border border-outline-variant flex flex-col justify-between gap-gutter-sm hover:border-primary hover:bg-primary-container transition-colors duration-state-change ease-state-change">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-primary">Guide · 7 min</span>
+                <h3 class="font-title text-title-md text-on-surface">GitMCP Guide</h3>
+                <p class="font-body text-body-sm text-on-surface-variant">Step-by-step guide to GitMCP, the free remote MCP server for GitHub repos.</p>
+              </div>
+              <span class="font-label text-label-sm text-primary">Read guide →</span>
+            </a>
+
+            <a href="#tool" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full p-gutter-md rounded-md bg-surface border border-outline-variant flex flex-col justify-between gap-gutter-sm hover:border-primary hover:bg-primary-container transition-colors duration-state-change ease-state-change">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-primary">Guide · 6 min</span>
+                <h3 class="font-title text-title-md text-on-surface">DeepWiki Tutorial</h3>
+                <p class="font-body text-body-sm text-on-surface-variant">Use DeepWiki to understand an unfamiliar codebase quickly, and verify what it says.</p>
+              </div>
+              <span class="font-label text-label-sm text-primary">Read guide →</span>
+            </a>
+
+            <a href="#tool" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full p-gutter-md rounded-md bg-surface border border-outline-variant flex flex-col justify-between gap-gutter-sm hover:border-primary hover:bg-primary-container transition-colors duration-state-change ease-state-change">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-primary">Guide · 6 min</span>
+                <h3 class="font-title text-title-md text-on-surface">Cursor + MCP</h3>
+                <p class="font-body text-body-sm text-on-surface-variant">Add GitMCP or any remote MCP server to Cursor and confirm it works.</p>
+              </div>
+              <span class="font-label text-label-sm text-primary">Read guide →</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Closing CTA Band -->
+      <section class="bg-surface-ink text-on-surface-ink py-gutter-xl lg:py-section">
+        <div class="max-w-4xl mx-auto px-gutter-md lg:px-gutter-lg text-center flex flex-col items-center gap-gutter-md">
+          <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface-ink text-balance" data-design-text-token="headline-lg">
+            Start Exploring GitHub Repositories Smarter
+          </h2>
+          <p class="font-body text-body-lg text-surface-container max-w-prose" data-design-text-token="body-lg">
+            Ek link paste karo, sahi format choose karo, aur turant apne AI workflow mein wapas aa jao.
+          </p>
+          <div class="flex flex-wrap items-center justify-center gap-gutter-md pt-gutter-sm">
+            <a href="#tool" class="px-gutter-lg py-gutter-sm rounded bg-secondary text-on-secondary font-label text-label-lg hover:bg-secondary-container transition-colors duration-state-change ease-state-change">
+              Try Repo Router
+            </a>
+            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="px-gutter-lg py-gutter-sm rounded border border-outline text-on-surface-ink font-label text-label-lg hover:bg-surface-container-high hover:text-on-surface transition-colors duration-state-change ease-state-change">
+              View GitHub
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-surface border-t border-outline-variant py-gutter-xl">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg grid grid-cols-1 md:grid-cols-4 gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-sm">
+          <span class="font-headline text-title-lg text-on-surface">REPO<span class="text-primary">ROUTER</span></span>
+          <p class="font-body text-body-sm text-on-surface-variant">
+            A free public GitHub repository explorer for file structure, architecture evidence, comparisons and project signals. Optional third-party integrations.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm uppercase text-on-surface mb-gutter-xs">Guides</span>
+          <a href="#guides" class="font-body text-body-sm text-on-surface-variant hover:text-primary">What is MCP?</a>
+          <a href="#guides" class="font-body text-body-sm text-on-surface-variant hover:text-primary">GitMCP guide</a>
+          <a href="#guides" class="font-body text-body-sm text-on-surface-variant hover:text-primary">DeepWiki tutorial</a>
+          <a href="#guides" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Gitingest guide</a>
+          <a href="#guides" class="font-body text-body-sm text-on-surface-variant hover:text-primary">UIthub guide</a>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm uppercase text-on-surface mb-gutter-xs">Company</span>
+          <a href="#why" class="font-body text-body-sm text-on-surface-variant hover:text-primary">About</a>
+          <a href="#faq" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Contact</a>
+          <a href="#faq" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Privacy Policy</a>
+          <a href="#faq" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Terms of Use</a>
+          <a href="#faq" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Disclaimer</a>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm uppercase text-on-surface mb-gutter-xs">Explore</span>
+          <a href="#tool" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Open the tool</a>
+          <a href="#how-it-works" class="font-body text-body-sm text-on-surface-variant hover:text-primary">How to use it</a>
+          <a href="#compare" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Compare tools</a>
+          <a href="#faq" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Editorial standards</a>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg mt-gutter-xl pt-gutter-lg border-t border-outline-variant flex flex-col sm:flex-row items-center justify-between gap-gutter-sm">
+        <p class="font-body text-body-sm text-on-surface-variant">© 2026 Repo Router. All rights reserved.</p>
+        <p class="font-mono text-mono-sm text-on-surface-variant">Site information reviewed: November 24, 2026</p>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const urlInput = document.getElementById('repo-url-input');
+      const diffSource = document.getElementById('diff-source');
+      const diffTarget = document.getElementById('diff-target');
+      const explorerRepoName = document.getElementById('explorer-repo-name');
+      const destButtons = document.querySelectorAll('.dest-btn');
+      const surpriseBtn = document.getElementById('surprise-btn');
+      const copyRouteBtn = document.getElementById('copy-route-btn');
+      const copyBadgeBtn = document.getElementById('copy-badge-btn');
+      const explorerTabs = document.querySelectorAll('.explorer-tab');
+      const explorerPanels = document.querySelectorAll('[data-explorer-panel]');
+      const jumpLinks = document.querySelectorAll('[data-jump-tab]');
+      const exampleBtns = document.querySelectorAll('.example-btn');
+
+      let activeDomain = 'gitmcp.io';
+      const sampleRepos = [
+        'vercel/next.js',
+        'facebook/react',
+        'microsoft/vscode',
+        'sveltejs/svelte',
+        'supabase/supabase',
+        'langchain-ai/langchain'
+      ];
+
+      function parseRepo(raw) {
+        const cleaned = (raw || '').trim();
+        const match = cleaned.match(/github\.com\/([^\/\s]+)\/([^\/\s#?]+)/i);
+        if (match) return match[1] + '/' + match[2].replace(/\.git$/, '');
+        const shortMatch = cleaned.match(/^([^\/\s]+)\/([^\/\s#?]+)$/);
+        if (shortMatch) return shortMatch[1] + '/' + shortMatch[2];
+        return 'vercel/next.js';
+      }
+
+      function updatePreview() {
+        const slug = parseRepo(urlInput.value);
+        diffSource.textContent = 'https://github.com/' + slug;
+        diffTarget.textContent = 'https://' + activeDomain + '/' + slug;
+        if (explorerRepoName) explorerRepoName.textContent = slug;
+      }
+
+      function setDestination(destKey) {
+        destButtons.forEach((btn) => {
+          const isMatch = btn.getAttribute('data-dest') === destKey;
+          if (isMatch) {
+            activeDomain = btn.getAttribute('data-domain');
+            btn.className = 'dest-btn px-gutter-sm py-gutter-sm rounded border border-primary bg-primary-container text-on-primary-container text-left flex flex-col gap-gutter-xs transition-colors duration-state-change ease-state-change';
+          } else {
+            btn.className = 'dest-btn px-gutter-sm py-gutter-sm rounded border border-outline-variant bg-surface text-on-surface text-left flex flex-col gap-gutter-xs hover:bg-surface-container-low transition-colors duration-state-change ease-state-change';
+          }
+        });
+        updatePreview();
+      }
+
+      destButtons.forEach((btn) => {
+        btn.addEventListener('click', () => setDestination(btn.getAttribute('data-dest')));
+      });
+
+      urlInput.addEventListener('input', updatePreview);
+
+      surpriseBtn.addEventListener('click', () => {
+        const pick = sampleRepos[Math.floor(Math.random() * sampleRepos.length)];
+        urlInput.value = 'https://github.com/' + pick;
+        updatePreview();
+      });
+
+      exampleBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          urlInput.value = 'https://github.com/' + btn.getAttribute('data-example-repo');
+          setDestination(btn.getAttribute('data-example-dest'));
+          document.getElementById('tool').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      function switchExplorerTab(tabKey) {
+        explorerTabs.forEach((t) => {
+          const active = t.getAttribute('data-explorer-tab') === tabKey;
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+          t.className = active
+            ? 'explorer-tab px-gutter-md py-gutter-xs rounded-sm bg-primary text-on-primary font-label text-label-sm'
+            : 'explorer-tab px-gutter-md py-gutter-xs rounded-sm bg-surface text-on-surface-variant font-label text-label-sm hover:text-on-surface';
+        });
+        explorerPanels.forEach((p) => {
+          p.hidden = p.getAttribute('data-explorer-panel') !== tabKey;
+        });
+      }
+
+      explorerTabs.forEach((tab) => {
+        tab.addEventListener('click', () => switchExplorerTab(tab.getAttribute('data-explorer-tab')));
+      });
+
+      jumpLinks.forEach((link) => {
+        link.addEventListener('click', () => switchExplorerTab(link.getAttribute('data-jump-tab')));
+      });
+
+      copyRouteBtn.addEventListener('click', () => {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(diffTarget.textContent).catch(() => {});
+        }
+      });
+
+      copyBadgeBtn.addEventListener('click', () => {
+        const slug = parseRepo(urlInput.value);
+        const md = '[![Open in RepoRouter](https://img.shields.io/badge/Open_in-RepoRouter-2563EB)](https://reporouter.netlify.app/?repo=https://github.com/' + slug + ')';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(md).catch(() => {});
+        }
+      });
+
+      updatePreview();
+    })();
+  </script>
+
+
+</body></html>

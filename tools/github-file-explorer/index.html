@@ -7,7 +7,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%AD%3C/text%3E%3C/svg%3E"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@700;800&amp;family=Commissioner:wght@400;600&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400..600,0..1,0&amp;display=block" rel="stylesheet"/>
 <link href="/site.css" rel="stylesheet"/>
 <script src="/nav.js" defer></script>
 <title>GitHub File Explorer: Search Paths &amp; Names | Repo Router</title>
@@ -33,11 +34,13 @@
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="site-header-inner">
-    <a class="brand" href="/" aria-label="Repo Router home">REPO<span>ROUTER</span></a>
+    <a class="brand" href="/" aria-label="Repo Router home">
+      <span class="brand-mark" aria-hidden="true"><span class="material-symbols-outlined">alt_route</span></span>
+      REPO<span>ROUTER</span>
+    </a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-    <nav class="site-nav" id="site-nav" aria-label="Primary">
-      <a href="/">Tool</a><a href="/tools/" aria-current="page">Tools</a><a href="/guides/">Guides</a><a href="/tools/compare-github-repositories/">Compare</a><a href="/about/">About</a><a href="/contact/">Contact</a>
-    </nav>
+    <nav class="site-nav" id="site-nav" aria-label="Primary"><a href="/">Tool</a><a href="/tools/" aria-current="page">Tools</a><a href="/guides/">Guides</a><a href="/tools/compare-github-repositories/">Compare</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav>
+    <a class="header-cta" href="/#tool">Open Tool</a>
   </div>
 </header>
 <main id="main" class="page-main">
@@ -53,7 +56,7 @@
 <form action="/#tool" method="get" data-repo-launch aria-label="Open File Explorer for a public GitHub repository">
 <input type="hidden" name="view" value="files"/>
 <label for="repo-entry-github-file-explorer">Public GitHub repository URL</label>
-<input id="repo-entry-github-file-explorer" name="repo" type="text" inputmode="url" required placeholder="https://github.com/facebook/react" autocomplete="off" style="display:block;width:100%;min-height:48px;margin:8px 0 12px;padding:10px;border:2px solid #111827;border-radius:8px;background:#fff;color:#111827;font:inherit"/>
+<input id="repo-entry-github-file-explorer" name="repo" type="text" inputmode="url" required placeholder="https://github.com/facebook/react" autocomplete="off" style="display:block;width:100%;min-height:48px;margin:8px 0 12px;padding:10px;border:1px solid #D6D0C4;border-radius:8px;background:#F7F4EC;color:#111827;font:inherit"/>
 <button class="btn" type="submit">Open File Explorer</button>
 <p role="status" aria-live="polite" data-repo-feedback></p>
 </form>
@@ -84,7 +87,7 @@
   <div class="site-footer-inner">
     <div class="footer-grid">
       <div>
-        <h2>Repo Router</h2>
+        <span class="footer-wordmark">REPO<span>ROUTER</span></span>
         <p>An independent public GitHub repository explorer for files, structure, project comparisons and maintenance signals.</p>
       </div>
       <div>
@@ -114,7 +117,7 @@
     </div>
     <div class="footer-bottom">
       <span>&copy; 2026 Repo Router. All rights reserved.</span>
-      <span>See individual pages for their update dates</span>
+      <span class="footer-date">See individual pages for their update dates</span>
     </div>
   </div>
 </footer>
