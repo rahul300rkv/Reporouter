@@ -3,7 +3,11 @@
   "private": true,
   "version": "1.0.0",
   "scripts": {
-    "dev": "npx serve .",
+    "dev": "node server.js",
+    "start": "node server.js",
     "build": "echo 'No build step required'"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
   }
 }

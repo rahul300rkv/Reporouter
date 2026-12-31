@@ -10,18 +10,23 @@
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
 <link href="/site.css" rel="stylesheet"/>
 <script src="/nav.js" defer></script>
-<title>GitHub File Explorer: Find Files in Any Public Repository | Repo Router</title>
-<meta name="description" content="Search and filter GitHub repository file paths online. Find README, tests, manifests and source files, and preview supported text without cloning."/>
+<title>GitHub File Explorer: Search Paths &amp; Names | Repo Router</title>
+<meta name="description" content="Free GitHub file explorer to search filenames, file extensions, and repository paths online. Filter public repo trees and preview text files—no clone."/>
 <meta name="robots" content="index, follow"/>
 <link rel="canonical" href="https://reporouter.netlify.app/tools/github-file-explorer/"/>
-<meta property="og:type" content="article"/>
+<meta property="og:type" content="website"/>
 <meta property="og:site_name" content="Repo Router"/>
-<meta property="og:title" content="GitHub File Explorer: Find Files in Any Public Repository"/>
-<meta property="og:description" content="Search and filter GitHub repository file paths online. Find README, tests, manifests and source files, and preview supported text without cloning."/>
+<meta property="og:title" content="GitHub File Explorer: Search Paths &amp; Names | Repo Router"/>
+<meta property="og:description" content="Free GitHub file explorer to search filenames, file extensions, and repository paths online. Filter public repo trees and preview text files—no clone."/>
 <meta property="og:url" content="https://reporouter.netlify.app/tools/github-file-explorer/"/>
 <meta property="og:image" content="https://reporouter.netlify.app/og-image.png"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"GitHub File Explorer: Find Files in Any Public Repository","description":"Search and filter GitHub repository file paths online. Find README, tests, manifests and source files, and preview supported text without cloning.","url":"https://reporouter.netlify.app/tools/github-file-explorer/","inLanguage":"en","datePublished":"2026-11-24","dateModified":"2026-11-24","isPartOf":{"@type":"WebSite","name":"Repo Router","url":"https://reporouter.netlify.app/"}}</script>
+<meta name="twitter:title" content="GitHub File Explorer: Search Paths &amp; Names | Repo Router"/>
+<meta name="twitter:description" content="Free GitHub file explorer to search filenames, file extensions, and repository paths online. Filter public repo trees and preview text files—no clone."/>
+<meta name="twitter:image" content="https://reporouter.netlify.app/og-image.png"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Repo Router GitHub File Explorer","url":"https://reporouter.netlify.app/tools/github-file-explorer/","description":"Free browser-based GitHub file explorer to filter public repository paths by filename, folder, or extension and preview supported text files without cloning.","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"GitHub File Explorer: Search Paths & Names | Repo Router","description":"Free GitHub file explorer to search filenames, file extensions, and repository paths online. Filter public repo trees and preview text files—no clone.","url":"https://reporouter.netlify.app/tools/github-file-explorer/","inLanguage":"en","datePublished":"2026-11-24","dateModified":"2026-12-31","isPartOf":{"@type":"WebSite","name":"Repo Router","url":"https://reporouter.netlify.app/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I find files without cloning a GitHub repository?","acceptedAnswer":{"@type":"Answer","text":"Yes. Use the Files view in Repo Router for public repository path filtering, or GitHub's native file finder."}},{"@type":"Question","name":"How do I search a GitHub repository by file extension or filename?","acceptedAnswer":{"@type":"Answer","text":"In Repo Router's Files tab, type an extension such as .py, .ts, or .json, a folder such as src/, or a filename fragment such as package.json to filter returned paths. For full-text search or cross-repository filters on GitHub itself, use qualifiers like extension:ts or path:src/."}},{"@type":"Question","name":"Does the file explorer scan all code contents?","acceptedAnswer":{"@type":"Answer","text":"No. It filters returned paths and previews supported selected text files, subject to size and other restrictions."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://reporouter.netlify.app/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://reporouter.netlify.app/tools/"},{"@type":"ListItem","position":3,"name":"GitHub File Explorer","item":"https://reporouter.netlify.app/tools/github-file-explorer/"}]}</script>
 </head>
 <body class="page">
@@ -40,7 +45,7 @@
 <article class="article-shell">
 <span class="tag">File Explorer</span>
 <h1>GitHub File Explorer</h1>
-<p class="article-meta">Repo Router · Updated November 24, 2026 · Public GitHub repositories</p>
+<p class="article-meta">Repo Router · Updated December 31, 2026 · Public GitHub repositories</p>
 <div class="prose">
 <p class="lede">Find file paths quickly in a large public GitHub repository and inspect eligible text files directly in the browser.</p>
 <p>Repo Router provides this feature inside its <strong>existing Repository Explorer</strong>. This page explains the task and takes your repository URL to the main tool. It does not claim a separate scanning backend or private-repository access.</p>
@@ -55,9 +60,11 @@
 <p>A valid GitHub URL opens the <strong>File Explorer</strong> view directly in Repo Router. To start with a blank form instead, <a href="/#tool">enter a repository URL on the homepage</a>.</p>
 </div>
 <h2 id="how-to">How to use this feature</h2>
-<ol><li>Enter a public GitHub repository link into the form below.</li><li>Submit the URL to open the Files view automatically.</li><li>Filter visible paths by names such as README, src/, .py or package.json; open an eligible text file to preview it.</li></ol>
-<h2 id="find-files">Find a file without knowing its folder</h2>
-<p>Start with a filename fragment, extension or known directory name. For example, <code>README</code> often finds documentation files; <code>.github/workflows/</code> narrows CI configuration; <code>requirements.txt</code> or <code>package.json</code> identifies common dependency manifests.</p>
+<ol><li>Enter a public GitHub repository link into the form above.</li><li>Submit the URL to open the Files view automatically.</li><li>Filter visible paths by filename, folder, or extension such as <code>README</code>, <code>src/</code>, <code>.py</code>, or <code>package.json</code>; open an eligible text file to preview it.</li></ol>
+<h2 id="find-files">Search by filename, extension, or repository path</h2>
+<p>Start with a filename fragment, file extension, or known directory path. In Repo Router's <strong>Find a path</strong> filter, matching is case-insensitive against returned repository paths:</p>
+<ul><li><strong>By filename:</strong> type <code>README</code>, <code>package.json</code>, or <code>Dockerfile</code> to jump straight to docs and manifests.</li><li><strong>By file extension:</strong> type <code>.ts</code>, <code>.py</code>, <code>.yml</code>, or <code>.md</code> to narrow results to one file type.</li><li><strong>By repository path:</strong> type <code>src/</code>, <code>tests/</code>, or <code>.github/workflows/</code> to list everything under a folder.</li></ul>
+<p>Note that path matching checks substrings in the returned tree—so for GitHub-wide code search qualifiers like <code>extension:ts</code> or <code>path:src/</code>, use GitHub's native search linked below.</p>
 <h2 id="path-filter">Path filtering versus searching file contents</h2>
 <p>The Repo Router Files tab filters the <strong>paths returned by the GitHub repository tree</strong>. It is not a complete GitHub-wide source-code search engine, and it does not guarantee full-text search through every file in every repository. Select an eligible text file if you want to read its content.</p>
 <h2 id="github-finder">Alternative: GitHub's built-in file finder</h2>
@@ -66,7 +73,7 @@
 <ol><li>Locate <code>README.md</code> and read the project overview.</li><li>Filter <code>src/</code>, <code>lib/</code> or <code>packages/</code> to find likely code directories.</li><li>Look for tests and dependency manifests.</li><li>Open relevant file content, then follow sources for context before interpreting behavior.</li></ol>
 <h2 id="limitations">Important limitations</h2><p>File previews are restricted to supported, safe-sized text; filtered paths are limited to the returned public GitHub tree and may be incomplete.</p>
 <h2 id="questions">Frequently asked questions</h2>
-<h3>Can I find files without cloning a GitHub repository?</h3><p>Yes. Use the Files view in Repo Router for public repository path filtering, or GitHub's native file finder.</p><h3>Does the file explorer scan all code contents?</h3><p>No. It filters returned paths and previews supported selected text files, subject to size and other restrictions.</p>
+<h3>Can I find files without cloning a GitHub repository?</h3><p>Yes. Use the Files view in Repo Router for public repository path filtering, or GitHub's native file finder.</p><h3>How do I search a GitHub repository by file extension or filename?</h3><p>In Repo Router's Files tab, type an extension such as <code>.py</code>, <code>.ts</code>, or <code>.json</code>, a folder such as <code>src/</code>, or a filename fragment such as <code>package.json</code> to filter returned paths. For full-text search or cross-repository filters on GitHub itself, use qualifiers like <code>extension:ts</code> or <code>path:src/</code>.</p><h3>Does the file explorer scan all code contents?</h3><p>No. It filters returned paths and previews supported selected text files, subject to size and other restrictions.</p>
 <h2 id="more">Related resources</h2><ul><li><a href="/tools/github-repository-tree/">View the full directory tree</a></li><li><a href="/guides/github-repository-structure/">Understand directory conventions</a></li><li><a href="/tools/github-architecture/">Inspect file relationships</a></li></ul>
 <p>See the <a href="/guides/how-to-use-repo-router/">complete Repo Router walkthrough</a>, <a href="/editorial-policy/">editorial standards</a> and <a href="/privacy-policy/">privacy policy</a> for evidence, accuracy, privacy and third-party considerations.</p>
 </div>

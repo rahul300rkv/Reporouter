@@ -1,0 +1,44 @@
+# Repo Router
+
+> Repo Router is a free web-based explorer for public GitHub repositories. Search file paths, filenames, and extensions, inspect directory structure and architecture evidence, compare repositories or branch diffs, review maintenance signals, and open optional tools such as GitMCP, DeepWiki, Gitingest, and UIthub.
+
+Notes:
+- Repo Router supports public GitHub repositories only; it does not clone private repositories or execute untrusted code.
+- URL conversion runs locally in the browser; file browsing uses GitHub's public API; optional bookmarks and notes stay in browser localStorage unless exported.
+- Integrated DeepWiki, GitMCP, and GitDiagram views forward public repository identifiers and queries to those external providers through read-only server relays.
+- Health signals and heuristic import links are descriptive observations, not security certifications or verified runtime graphs.
+
+## Tools
+- [Repo Router Home](https://reporouter.netlify.app/): Main workspace with Repository Explorer and one-click URL routing.
+- [GitHub File Explorer](https://reporouter.netlify.app/tools/github-file-explorer/): Filter returned public repository paths by filename, file extension, or folder and preview supported text files.
+- [GitHub Repository Tree Viewer](https://reporouter.netlify.app/tools/github-repository-tree/): Browse directory trees and understand common folder layouts and GitHub API truncation limits.
+- [Compare GitHub Repositories & Branches](https://reporouter.netlify.app/tools/compare-github-repositories/): Compare two public repos side by side or inspect branch/tag diffs via GitHub's API.
+- [GitHub Architecture Explorer](https://reporouter.netlify.app/tools/github-architecture/): Inspect potential relative-import relationships in sampled source files and optional external diagrams.
+- [GitHub Repository Health Checker](https://reporouter.netlify.app/tools/github-repository-health/): Review observable README, license, security policy, CI, test, and maintenance signals.
+- [All Tools](https://reporouter.netlify.app/tools/): Overview of the five repository exploration tasks.
+
+## Guides
+- [GitHub Repository Structure](https://reporouter.netlify.app/guides/github-repository-structure/): Common folders like src/ and tests/, manifests, language layouts, and online tree viewing.
+- [What Is DeepWiki?](https://reporouter.netlify.app/guides/deepwiki-tutorial/): Turn any public GitHub URL into an AI-generated wiki with deepwiki.com and verify answers against source files.
+- [Gitingest Guide](https://reporouter.netlify.app/guides/gitingest-guide/): Turn a public GitHub repository into a clean text digest and filter context size safely.
+- [GitMCP Guide](https://reporouter.netlify.app/guides/gitmcp-guide/): Expose public GitHub documentation as a remote MCP server via gitmcp.io.
+- [UIthub Guide](https://reporouter.netlify.app/guides/uithub-guide/): Filter repository files by folder or extension for LLM context.
+- [Tool Comparison](https://reporouter.netlify.app/guides/gitmcp-vs-deepwiki-vs-gitingest/): Side-by-side comparison of GitMCP, DeepWiki, Gitingest, and UIthub.
+- [How to Use Repo Router](https://reporouter.netlify.app/guides/how-to-use-repo-router/): Full walkthrough of every Explorer tab and limitation.
+- [What Is MCP?](https://reporouter.netlify.app/guides/what-is-mcp/): Plain-English introduction to the Model Context Protocol.
+- [Cursor + MCP Setup](https://reporouter.netlify.app/guides/cursor-mcp-setup/): Configure remote MCP servers in Cursor.
+- [Claude Desktop MCP Setup](https://reporouter.netlify.app/guides/claude-desktop-mcp-setup/): Connect MCP servers in Claude Desktop using mcp-remote.
+- [GitHub Repo Documentation](https://reporouter.netlify.app/guides/github-repo-documentation/): README, ARCHITECTURE.md, AGENTS.md, and llms.txt best practices.
+- [AI Coding Workflow](https://reporouter.netlify.app/guides/ai-coding-workflow/): Six-step workflow for grounded AI-assisted development.
+- [Best AI Developer Tools](https://reporouter.netlify.app/guides/best-ai-developer-tools/): Overview of major AI developer tool categories.
+- [MCP Security & Privacy](https://reporouter.netlify.app/guides/mcp-security-privacy/): Checklist for safe MCP connections, prompt injection awareness, and secrets handling.
+- [llms.txt Guide](https://reporouter.netlify.app/guides/llms-txt-guide/): How to structure an llms.txt index file.
+
+## Policies & Info
+- [About](https://reporouter.netlify.app/about/): Project scope, independence, and verification approach.
+- [Editorial Standards](https://reporouter.netlify.app/editorial-policy/): Evidence, attribution, and corrections policy.
+- [Privacy Policy](https://reporouter.netlify.app/privacy-policy/): Data handling, localStorage, GitHub API, and third-party services.
+- [Terms of Use](https://reporouter.netlify.app/terms/): Terms governing use of Repo Router.
+- [Disclaimer](https://reporouter.netlify.app/disclaimer/): Limitations of guides and third-party outputs.
+- [Contact](https://reporouter.netlify.app/contact/): Bug reports, corrections, and inquiries.
+- [HTML Sitemap](https://reporouter.netlify.app/sitemap/): Complete directory of pages.

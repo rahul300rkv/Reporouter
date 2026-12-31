@@ -10,18 +10,22 @@
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
 <link href="/site.css" rel="stylesheet"/>
 <script src="/nav.js" defer></script>
-<title>GitMCP Setup Guide: Connect GitHub Repos to AI Tools | Repo Router</title>
-<meta name="description" content="Learn GitMCP setup for public GitHub repositories: create a GitMCP URL, connect a compatible MCP client, test the tools, and troubleshoot common issues."/>
+<title>GitMCP Guide: GitHub Repo MCP Server | Repo Router</title>
+<meta name="description" content="Set up a free remote GitMCP server for any public GitHub repository. Convert URLs to gitmcp.io, connect Cursor or Claude Desktop, and troubleshoot setup."/>
 <meta name="robots" content="index, follow"/>
 <link rel="canonical" href="https://reporouter.netlify.app/guides/gitmcp-guide/"/>
 <meta property="og:type" content="article"/>
 <meta property="og:site_name" content="Repo Router"/>
-<meta property="og:title" content="GitMCP Setup Guide: Connect GitHub Repos to AI Tools"/>
-<meta property="og:description" content="Learn GitMCP setup for public GitHub repositories: create a GitMCP URL, connect a compatible MCP client, test the tools, and troubleshoot common issues."/>
+<meta property="og:title" content="GitMCP Guide: GitHub Repo MCP Server | Repo Router"/>
+<meta property="og:description" content="Set up a free remote GitMCP server for any public GitHub repository. Convert URLs to gitmcp.io, connect Cursor or Claude Desktop, and troubleshoot setup."/>
 <meta property="og:url" content="https://reporouter.netlify.app/guides/gitmcp-guide/"/>
 <meta property="og:image" content="https://reporouter.netlify.app/og-image.png"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"GitMCP Setup Guide: Connect GitHub Repos to AI Tools","description":"Learn GitMCP setup for public GitHub repositories: create a GitMCP URL, connect a compatible MCP client, test the tools, and troubleshoot common issues.","datePublished":"2026-11-17","dateModified":"2026-11-24","inLanguage":"en","mainEntityOfPage":"https://reporouter.netlify.app/guides/gitmcp-guide/","image":"https://reporouter.netlify.app/og-image.png","author":{"@type":"Organization","name":"Repo Router"},"publisher":{"@type":"Organization","name":"Repo Router","url":"https://reporouter.netlify.app/"}}</script>
+<meta name="twitter:title" content="GitMCP Guide: GitHub Repo MCP Server | Repo Router"/>
+<meta name="twitter:description" content="Set up a free remote GitMCP server for any public GitHub repository. Convert URLs to gitmcp.io, connect Cursor or Claude Desktop, and troubleshoot setup."/>
+<meta name="twitter:image" content="https://reporouter.netlify.app/og-image.png"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"GitMCP Setup Guide: Connect GitHub Repos to AI Tools","description":"Set up a free remote GitMCP server for any public GitHub repository. Convert URLs to gitmcp.io, connect Cursor or Claude Desktop, and troubleshoot setup.","datePublished":"2026-11-17","dateModified":"2026-12-31","inLanguage":"en","mainEntityOfPage":"https://reporouter.netlify.app/guides/gitmcp-guide/","image":"https://reporouter.netlify.app/og-image.png","author":{"@type":"Organization","name":"Repo Router"},"publisher":{"@type":"Organization","name":"Repo Router","url":"https://reporouter.netlify.app/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a GitMCP URL for a GitHub repository?","acceptedAnswer":{"@type":"Answer","text":"Replace github.com with gitmcp.io in a public repository link to get https://gitmcp.io/owner/repo, or use https://gitmcp.io/docs for the generic endpoint."}},{"@type":"Question","name":"Does GitMCP require installing a local server or API key?","acceptedAnswer":{"@type":"Answer","text":"No. GitMCP runs remotely at gitmcp.io without an API key, though clients that only run local processes can connect through the mcp-remote bridge."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://reporouter.netlify.app/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://reporouter.netlify.app/guides/"}, {"@type": "ListItem", "position": 3, "name": "GitMCP guide", "item": "https://reporouter.netlify.app/guides/gitmcp-guide/"}]}</script>
 </head>
 <body class="page">
@@ -40,7 +44,7 @@
 <article class="article-shell">
 <span class="tag">Guide</span>
 <h1>GitMCP Setup Guide: Connect GitHub Repos to AI Tools</h1>
-<p class="article-meta"><span>By the Repo Router team</span><span aria-hidden="true">&middot;</span><span>Updated November 24, 2026</span><span aria-hidden="true">&middot;</span><span>7 min read</span></p>
+<p class="article-meta"><span>By the Repo Router team</span><span aria-hidden="true">&middot;</span><span>Updated December 31, 2026</span><span aria-hidden="true">&middot;</span><span>7 min read</span></p>
 <div class="prose">
 
 <p class="lede">GitMCP exposes documentation and searchable content from a public GitHub repository through a remote Model Context Protocol (MCP) server. To get started, convert a GitHub repository URL to its GitMCP URL, add it to a compatible AI client, and test a documentation search.</p>
@@ -118,6 +122,12 @@
 </ul>
 
 <div class="callout"><strong class="label">Tip</strong>Name the tool in your prompt the first time, for example: "Use the my-library-docs server to check how pagination works, then write the example." Assistants are more likely to call a tool when told which one.</div>
+
+<h2>Frequently asked questions</h2>
+<h3>What is a GitMCP URL for a GitHub repository?</h3>
+<p>Replace <code>github.com</code> with <code>gitmcp.io</code> in a public repository link to get <code>https://gitmcp.io/owner/repo</code>, or use <code>https://gitmcp.io/docs</code> for the generic endpoint.</p>
+<h3>Does GitMCP require installing a local server or API key?</h3>
+<p>No. GitMCP runs remotely at <code>gitmcp.io</code> without an API key, though clients that only run local processes can connect through the <code>mcp-remote</code> bridge.</p>
 
 </div>
 <section class="related" aria-labelledby="related-h"><h2 id="related-h">Related guides</h2><div class="card-grid three"><a class="card" href="/guides/what-is-mcp/"><h3>What is MCP?</h3><p>Model Context Protocol explained: clients, servers, tools, resources and prompts.</p><span class="more">Read guide &rarr;</span></a><a class="card" href="/guides/cursor-mcp-setup/"><h3>Cursor + MCP</h3><p>Add GitMCP or any remote MCP server to Cursor and confirm it works.</p><span class="more">Read guide &rarr;</span></a><a class="card" href="/guides/gitmcp-vs-deepwiki-vs-gitingest/"><h3>Tool comparison</h3><p>A decision guide for choosing between the four tools Repo Router connects.</p><span class="more">Read guide &rarr;</span></a></div></section>

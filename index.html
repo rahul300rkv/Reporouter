@@ -3,25 +3,25 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Repo Router — Explore, Compare &amp; Understand GitHub Repositories</title>
-<meta content="Explore public GitHub repositories: browse structure and files, inspect architecture evidence and maintenance signals, compare repositories, and discover useful guides." name="description"/>
-<meta content="github repository explorer, github repository structure, github file tree, github repository compare, github architecture, repository health, github url tools" name="keywords"/>
+<title>Repo Router — GitHub File Explorer &amp; Repo Comparison</title>
+<meta content="Free GitHub file explorer to search filenames, browse repo structure, compare branches and projects, and open DeepWiki, Gitingest, or GitMCP in one click." name="description"/>
+<meta content="github file explorer, github file search, github repository explorer, github repository structure, github file tree, github repository compare, deepwiki, gitingest, gitmcp" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <meta content="Repo Router project" name="author"/>
 <link href="https://reporouter.netlify.app/" rel="canonical"/>
 
 <meta content="website" property="og:type"/>
 <meta content="https://reporouter.netlify.app/" property="og:url"/>
-<meta content="Repo Router — Explore and Compare GitHub Repositories" property="og:title"/>
-<meta content="Browse public GitHub repository files, understand structure, inspect architecture clues, compare changes and evaluate project signals." property="og:description"/>
+<meta content="Repo Router — GitHub File Explorer &amp; Repo Comparison" property="og:title"/>
+<meta content="Free GitHub file explorer to search filenames, browse repo structure, compare branches and projects, and open DeepWiki, Gitingest, or GitMCP in one click." property="og:description"/>
 <meta content="https://reporouter.netlify.app/og-image.png" property="og:image"/>
 <meta content="1200" property="og:image:width"/>
 <meta content="630" property="og:image:height"/>
 <meta content="en_IN" property="og:locale"/>
 
 <meta content="summary_large_image" name="twitter:card"/>
-<meta content="Repo Router — Explore and Compare GitHub Repositories" name="twitter:title"/>
-<meta content="Explore repository structure, files, architecture evidence, maintenance and changes on public GitHub projects." name="twitter:description"/>
+<meta content="Repo Router — GitHub File Explorer &amp; Repo Comparison" name="twitter:title"/>
+<meta content="Free GitHub file explorer to search filenames, browse repo structure, compare branches and projects, and open DeepWiki, Gitingest, or GitMCP in one click." name="twitter:description"/>
 <meta content="https://reporouter.netlify.app/og-image.png" name="twitter:image"/>
 
 <meta content="#FFFDF8" name="theme-color"/>
@@ -45,39 +45,38 @@
   "offers": {
     "@type": "Offer",
     "price": "0",
-    "priceCurrency": "INR"
+    "priceCurrency": "USD"
   }
 }
 </script>
 
-<!-- Expanded FAQ schema (20+ questions) -->
+<!-- Expanded FAQ schema -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    { "@type": "Question", "name": "GitMCP kya hota hai?", "acceptedAnswer": { "@type": "Answer", "text": "GitMCP ek free service hai jo kisi bhi public GitHub repo ko ek Model Context Protocol (MCP) server mein badal deta hai, taaki Claude, Cursor jaise AI tools us repo ko directly samajh sakein aur reference de sakein." } },
-    { "@type": "Question", "name": "Gitingest se kya milta hai?", "acceptedAnswer": { "@type": "Answer", "text": "Gitingest aapke repo ka clean directory structure aur file content ek readable, LLM-friendly text format mein generate karta hai, jisse poora codebase samajhna easy ho jaata hai." } },
-    { "@type": "Question", "name": "Repo Router free hai kya, koi signup chahiye?", "acceptedAnswer": { "@type": "Answer", "text": "Haan, Repo Router bilkul free hai aur koi signup ya login nahi chahiye. GitHub link paste karo aur Repo Router par files, digest aur docs explore karo." } },
-    { "@type": "Question", "name": "Kya mera code kahin upload ya store hota hai?", "acceptedAnswer": { "@type": "Answer", "text": "Browser explorer public GitHub files GitHub API se load karta hai. Kuch integrated services public repo identifiers aur queries Netlify Functions aur external providers ke saath process karti hain. Local Workspace notes browser storage mein rehte hain jab tak aap export ya remove na karein. Details privacy policy mein hain." } },
-    { "@type": "Question", "name": "Kya private repos ke saath kaam karega?", "acceptedAnswer": { "@type": "Answer", "text": "Built-in explorer aur docs public repositories ke liye hain. Private repositories ke liye provider ki documentation dekhein." } },
-    { "@type": "Question", "name": "MCP Integration aur Directory Structure mein kya difference hai?", "acceptedAnswer": { "@type": "Answer", "text": "MCP Integration (gitmcp.io) AI assistants ke liye hai jo aapke repo ko tool ke through query karna chahte hain. Directory Structure (gitingest.com) un logo ke liye hai jo jaldi se repo ka layout aur code samajhna chahte hain." } },
-    { "@type": "Question", "name": "README badge kya hota hai aur kaise use karein?", "acceptedAnswer": { "@type": "Answer", "text": "Jab aap koi valid GitHub repo paste karte ho, Repo Router ek markdown badge snippet generate karta hai. Use apne repo ke README mein paste karo — badge click karne pe seedha Repo Router pe aa jaate hain, repo pre-filled ke saath." } },
-    { "@type": "Question", "name": "Model Context Protocol (MCP) kya hai?", "acceptedAnswer": { "@type": "Answer", "text": "MCP ek open protocol hai jo AI assistants ko external tools, data sources aur documentation ke saath structured tarike se connect karne deta hai, taaki assistant ko sirf training data pe depend na rehna pade." } },
-    { "@type": "Question", "name": "Claude MCP ka use kaise karta hai?", "acceptedAnswer": { "@type": "Answer", "text": "Claude jaise assistants MCP servers ko tools ke roop mein connect kar sakte hain, jisse woh live repository content query kar sakein, files dekh sakein aur zyada accurate, up-to-date jawaab de sakein." } },
-    { "@type": "Question", "name": "Cursor ke saath GitMCP kaise kaam karta hai?", "acceptedAnswer": { "@type": "Answer", "text": "Cursor mein aap GitMCP se generate hui MCP server URL ko apni AI tool settings mein add kar sakte hain, jisse Cursor us specific repository ka context directly access kar sake." } },
-    { "@type": "Question", "name": "DeepWiki kya karta hai?", "acceptedAnswer": { "@type": "Answer", "text": "DeepWiki kisi bhi public repository ke liye AI-generated documentation aur explanations banata hai, jisse naye contributors codebase ko jaldi samajh sakein." } },
-    { "@type": "Question", "name": "UIthub kis liye useful hai?", "acceptedAnswer": { "@type": "Answer", "text": "UIthub repository ko ek alternate, LLM-context-friendly view mein present karta hai, jo bade codebases ko browse aur samajhne mein madad karta hai." } },
-    { "@type": "Question", "name": "Kya Repo Router repo ka data collect karta hai?", "acceptedAnswer": { "@type": "Answer", "text": "URL routing browser mein hoti hai. Public repo browsing GitHub API se hoti hai; bookmarks aur notes optional browser localStorage mein rehte hain. Kuch integrations public repo names aur queries Netlify Functions aur third-party services ko bhejti hain. Details privacy policy mein hain." } },
-    { "@type": "Question", "name": "Kya Repo Router browser-only tool hai?", "acceptedAnswer": { "@type": "Answer", "text": "URL conversion browser mein hota hai; repository explorer GitHub API aur integrated docs Netlify Functions use karte hain." } },
-    { "@type": "Question", "name": "Kya Repo Router kisi bhi browser mein kaam karta hai?", "acceptedAnswer": { "@type": "Answer", "text": "Haan, Repo Router modern browsers (Chrome, Firefox, Edge, Safari) mein desktop aur mobile dono pe kaam karta hai, kyunki ye plain HTML, CSS aur JavaScript se bana hai." } },
-    { "@type": "Question", "name": "Kya Repo Router paid hai ya iska koi pricing plan hai?", "acceptedAnswer": { "@type": "Answer", "text": "Nahi, Repo Router poori tarah free hai aur iska koi pricing tier nahi hai. Destination services (jaise GitMCP ya DeepWiki) ki apni alag terms ho sakti hain." } },
-    { "@type": "Question", "name": "Kya Repo Router open source hai?", "acceptedAnswer": { "@type": "Answer", "text": "Repo Router ka source code GitHub par available hai (footer mein link diya gaya hai), taaki koi bhi developer code review kar sake ya contribute kar sake." } },
-    { "@type": "Question", "name": "Kya Repo Router ka koi API hai?", "acceptedAnswer": { "@type": "Answer", "text": "Repo Router ka public developer API nahi hai. Site GitHub API aur internal read-only docs endpoints use karti hai." } },
-    { "@type": "Question", "name": "Repo Router GitHub ke alawa aur platforms support karega?", "acceptedAnswer": { "@type": "Answer", "text": "Filhaal Repo Router sirf github.com repository links support karta hai. Future mein GitLab jaise platforms add karne ka plan ho sakta hai." } },
-    { "@type": "Question", "name": "Repo Router kitna fast hai?", "acceptedAnswer": { "@type": "Answer", "text": "URL conversion instant hai; previews aur docs ke load times providers par depend karte hain." } },
-    { "@type": "Question", "name": "Kya main Repo Router ko mobile pe use kar sakta hoon?", "acceptedAnswer": { "@type": "Answer", "text": "Haan, page fully responsive hai aur mobile browsers pe bhi wahi functionality deta hai jo desktop pe milti hai." } },
-    { "@type": "Question", "name": "Agar destination site embed na ho toh kya karein?", "acceptedAnswer": { "@type": "Answer", "text": "Kuch sites security reasons se iframe embedding block karti hain. Aise mein result panel ke 'Open ↗' button se aap us site ko naye tab mein directly open kar sakte hain." } }
+    { "@type": "Question", "name": "Is Repo Router free, and do I need an account?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Repo Router is free with no signup or login required. Paste any public GitHub URL to browse files, generate a digest, compare repositories, or open documentation tools." } },
+    { "@type": "Question", "name": "Is my code uploaded or stored anywhere?", "acceptedAnswer": { "@type": "Answer", "text": "No repository code is stored on Repo Router servers. The browser Explorer loads public repository data from GitHub's API, optional Workspace notes stay in browser localStorage unless exported, and DeepWiki, GitMCP, or GitDiagram requests forward public repository identifiers and queries to those providers through server relays." } },
+    { "@type": "Question", "name": "Is Repo Router a browser-only tool?", "acceptedAnswer": { "@type": "Answer", "text": "URL conversion runs completely in the browser. The Explorer calls GitHub's public API directly, while integrated DeepWiki, GitMCP, and GitDiagram views use lightweight server relays." } },
+    { "@type": "Question", "name": "Does Repo Router have a paid plan?", "acceptedAnswer": { "@type": "Answer", "text": "No. Repo Router is completely free with no pricing tiers. External destination services may have their own terms and limits." } },
+    { "@type": "Question", "name": "Is Repo Router open source?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, Repo Router's source code is published publicly on GitHub so developers can inspect how it works or suggest improvements." } },
+    { "@type": "Question", "name": "Does Repo Router offer a public API?", "acceptedAnswer": { "@type": "Answer", "text": "No. Repo Router does not expose a public developer API; it uses GitHub's public API and internal read-only endpoints for integrated documentation views." } },
+    { "@type": "Question", "name": "What is the README badge and how do I use it?", "acceptedAnswer": { "@type": "Answer", "text": "When you enter a valid GitHub repository URL, Repo Router generates a Markdown badge snippet. Paste it into your README to link directly back to your repository pre-filled in Repo Router." } },
+    { "@type": "Question", "name": "What is GitMCP?", "acceptedAnswer": { "@type": "Answer", "text": "GitMCP is a free remote service that turns public GitHub repositories into Model Context Protocol (MCP) servers so AI assistants like Claude and Cursor can search live repository docs and code." } },
+    { "@type": "Question", "name": "What does Gitingest provide?", "acceptedAnswer": { "@type": "Answer", "text": "Gitingest converts a public GitHub repository into a clean, prompt-ready text digest combining the directory tree and selected file contents." } },
+    { "@type": "Question", "name": "What does DeepWiki do?", "acceptedAnswer": { "@type": "Answer", "text": "DeepWiki generates an AI-assisted wiki with architecture overviews, component summaries, and repository Q&A to help developers understand unfamiliar projects." } },
+    { "@type": "Question", "name": "What is UIthub useful for?", "acceptedAnswer": { "@type": "Answer", "text": "UIthub presents a repository's files in a filterable, combined view so you can pick specific folders or file types to copy as LLM context." } },
+    { "@type": "Question", "name": "What is the difference between MCP Integration and Dir Tree?", "acceptedAnswer": { "@type": "Answer", "text": "MCP Integration (gitmcp.io) lets AI assistants query a repository on demand via tools. Dir Tree (gitingest.com) produces a one-time text snapshot of the repository structure and code." } },
+    { "@type": "Question", "name": "What is the Model Context Protocol (MCP)?", "acceptedAnswer": { "@type": "Answer", "text": "MCP is an open protocol that lets AI assistants connect to external tools, documentation, and data sources through a standard interface instead of relying only on training data." } },
+    { "@type": "Question", "name": "How does Claude use MCP?", "acceptedAnswer": { "@type": "Answer", "text": "MCP-compatible assistants like Claude can connect to MCP servers such as GitMCP to search current repository documentation and reference real files when answering questions." } },
+    { "@type": "Question", "name": "How does GitMCP work with Cursor?", "acceptedAnswer": { "@type": "Answer", "text": "Add the generated GitMCP URL to Cursor's MCP configuration file (.cursor/mcp.json) so its agent can consult current repository docs during coding tasks." } },
+    { "@type": "Question", "name": "Does Repo Router work with private repositories?", "acceptedAnswer": { "@type": "Answer", "text": "The built-in Explorer and integrated documentation relays only support public GitHub repositories. Check each external provider's documentation for private repository options." } },
+    { "@type": "Question", "name": "Does Repo Router collect personal or repository data?", "acceptedAnswer": { "@type": "Answer", "text": "URL routing stays in your browser and Workspace notes remain in localStorage unless exported. Integrated DeepWiki, GitMCP, and GitDiagram calls forward public repository identifiers and queries to those third-party providers. See the Privacy Policy for full details." } },
+    { "@type": "Question", "name": "Does Repo Router work in every modern browser?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Repo Router works on desktop and mobile in modern browsers including Chrome, Firefox, Edge, and Safari." } },
+    { "@type": "Question", "name": "Will Repo Router support platforms beyond GitHub?", "acceptedAnswer": { "@type": "Answer", "text": "Currently Repo Router only supports github.com repository URLs." } },
+    { "@type": "Question", "name": "How fast is Repo Router?", "acceptedAnswer": { "@type": "Answer", "text": "URL conversion is instant in the browser. Explorer file loading and documentation responses depend on GitHub API and third-party provider response times." } },
+    { "@type": "Question", "name": "What if a destination site does not load inside the preview?", "acceptedAnswer": { "@type": "Answer", "text": "Some external sites block iframe embedding for security reasons. Use the \"Open ↗\" button in the result bar to launch the destination directly in a new tab." } }
   ]
 }
 </script>
@@ -100,13 +99,13 @@
 {
   "@context": "https://schema.org",
   "@type": "HowTo",
-  "name": "GitHub Repository ko AI-Ready Format mein Convert Kaise Karein",
-  "description": "Repo Router ka use karke kisi bhi public GitHub repository ko MCP server, AI documentation, directory structure ya alternate viewer format mein convert karne ke steps.",
+  "name": "How to Explore and Convert a GitHub Repository URL",
+  "description": "Use Repo Router to browse a public GitHub repository's structure and files or convert its URL for GitMCP, DeepWiki, Gitingest, or UIthub.",
   "step": [
-    { "@type": "HowToStep", "name": "Paste GitHub URL", "text": "Repo Router ke input box mein apne GitHub repository ka link paste karein, jaise https://github.com/owner/repo." },
-    { "@type": "HowToStep", "name": "Choose Destination", "text": "Chaar options mein se ek chunein: MCP Server (gitmcp.io), Dir Tree (gitingest.com), DeepWiki (deepwiki.com) ya UIthub (uithub.com)." },
-    { "@type": "HowToStep", "name": "Preview Transformation", "text": "Transformation Preview mein dekhein ki original GitHub URL naye destination URL mein kaise convert ho raha hai, aur chahen toh README badge ya QR code generate karein." },
-    { "@type": "HowToStep", "name": "Inspect the repository", "text": "'Run Route' button dabayein — result panel mein destination site load ho jaayega, ya naye tab mein 'Open' se access karein." }
+    { "@type": "HowToStep", "name": "Paste GitHub URL", "text": "Paste a public GitHub repository URL into Repo Router, such as https://github.com/owner/repo." },
+    { "@type": "HowToStep", "name": "Choose Destination", "text": "Pick one of the four destinations: MCP Server (gitmcp.io), Dir Tree (gitingest.com), DeepWiki (deepwiki.com), or UIthub (uithub.com)." },
+    { "@type": "HowToStep", "name": "Preview Transformation", "text": "Inspect the live URL conversion preview and optionally generate a Markdown README badge or QR code." },
+    { "@type": "HowToStep", "name": "Explore or Open", "text": "Click Run Route to inspect the repository in the Explorer or open the destination directly in a new tab." }
   ]
 }
 </script>
@@ -412,22 +411,22 @@
       <article class="rr-card">
         <div class="rr-icon-badge mb-4"><span class="material-symbols-outlined">bolt</span></div>
         <h3 class="rr-h3 mb-2">One-click conversion</h3>
-        <p class="text-sm text-gray-600 leading-relaxed">Link paste karo, destination chuno, "Run Route" dabao — koi manual URL editing nahi karni padti.</p>
+        <p class="text-sm text-gray-600 leading-relaxed">Paste a repository link, pick a destination, and click &ldquo;Run Route&rdquo;&mdash;no manual URL editing required.</p>
       </article>
       <article class="rr-card">
         <div class="rr-icon-badge mb-4"><span class="material-symbols-outlined">smart_toy</span></div>
         <h3 class="rr-h3 mb-2">AI-ready repositories</h3>
-        <p class="text-sm text-gray-600 leading-relaxed">Claude, Cursor aur doosre AI coding assistants ke liye repository ko turant consumable format mein le jao.</p>
+        <p class="text-sm text-gray-600 leading-relaxed">Open public repositories in formats ready for Claude, Cursor, and other AI coding assistants.</p>
       </article>
       <article class="rr-card">
         <div class="rr-icon-badge mb-4"><span class="material-symbols-outlined">lock</span></div>
         <h3 class="rr-h3 mb-2">Repository exploration</h3>
-        <p class="text-sm text-gray-600 leading-relaxed">URL conversion browser mein hota hai; files GitHub API aur docs Netlify Functions se load hote hain.</p>
+        <p class="text-sm text-gray-600 leading-relaxed">URL conversion runs in your browser; files load from GitHub&rsquo;s API and integrated docs use read-only server relays.</p>
       </article>
       <article class="rr-card">
         <div class="rr-icon-badge mb-4"><span class="material-symbols-outlined">rocket_launch</span></div>
         <h3 class="rr-h3 mb-2">Zero signup</h3>
-        <p class="text-sm text-gray-600 leading-relaxed">Koi account, koi email, koi password nahi. Open karo aur seedha use karo.</p>
+        <p class="text-sm text-gray-600 leading-relaxed">No account, no email, and no password required. Open the page and start exploring right away.</p>
       </article>
     </div>
   </div>
@@ -438,7 +437,7 @@
   <div class="rr-wrap">
     <div class="text-center mb-8">
       <span class="rr-eyebrow">The Tool</span>
-      <h2 class="rr-h2 mt-3" id="tool-heading">Apna repo yahan route karo</h2>
+      <h2 class="rr-h2 mt-3" id="tool-heading">Explore or route a GitHub repository</h2>
     </div>
 
     <div class="rr-tool-frame">
@@ -569,7 +568,7 @@
             <iframe class="w-full h-full" id="result-frame" referrerpolicy="no-referrer" title="Repo Router result"></iframe>
           </div>
           <p class="text-[11px] text-gray-400 text-center p-2 leading-relaxed">
-            Agar yahan content load nahi ho raha, toh us site ne embedding block kiya hai — "Open ↗" use karo.
+            If the page does not load here, the destination site blocks embedding&mdash;use &ldquo;Open ↗&rdquo; to launch it in a new tab.
           </p>
         </div>
       </div>
@@ -715,22 +714,22 @@
       <li class="rr-step rr-card">
         <span class="rr-step-num">1</span>
         <h3 class="rr-h3 mb-1">Paste GitHub URL</h3>
-        <p class="text-sm text-gray-600">Apni repository ka link input box mein daalo — koi formatting zaroorat nahi.</p>
+        <p class="text-sm text-gray-600">Drop any public GitHub repository link into the input box&mdash;no special formatting needed.</p>
       </li>
       <li class="rr-step rr-card">
         <span class="rr-step-num">2</span>
         <h3 class="rr-h3 mb-1">Choose Destination</h3>
-        <p class="text-sm text-gray-600">MCP Server, Dir Tree, DeepWiki ya UIthub mein se apni need ke hisaab se select karo.</p>
+        <p class="text-sm text-gray-600">Pick MCP Server, Dir Tree, DeepWiki, or UIthub depending on the workflow you need.</p>
       </li>
       <li class="rr-step rr-card">
         <span class="rr-step-num">3</span>
         <h3 class="rr-h3 mb-1">Preview Transformation</h3>
-        <p class="text-sm text-gray-600">Live diff mein dekho URL kaise badal raha hai, aur badge ya QR bhi generate kar lo.</p>
+        <p class="text-sm text-gray-600">Check the live URL diff and optionally generate a README badge or QR code.</p>
       </li>
       <li class="rr-step rr-card">
         <span class="rr-step-num">4</span>
         <h3 class="rr-h3 mb-1">Open AI Tool</h3>
-        <p class="text-sm text-gray-600">"Run Route" dabao — destination inline load ho jaata hai, ya naye tab mein khol lo.</p>
+        <p class="text-sm text-gray-600">Click &ldquo;Run Route&rdquo; to load the destination inline or open it directly in a new tab.</p>
       </li>
     </ol>
   </div>
@@ -745,25 +744,25 @@
       <article class="rr-card">
         <div class="rr-icon-badge mb-4"><span class="material-symbols-outlined">hub</span></div>
         <h3 class="rr-h3 mb-2">GitMCP</h3>
-        <p class="text-sm text-gray-600 leading-relaxed mb-2">Repository ko ek MCP server mein badalta hai jise Claude ya Cursor jaise AI assistants tool ke through query kar sakte hain.</p>
+        <p class="text-sm text-gray-600 leading-relaxed mb-2">Turns a public repository into a remote MCP server so AI assistants like Claude and Cursor can query docs and code.</p>
         <span class="rr-example-tag">MCP server</span> <span class="rr-example-tag">Claude</span> <span class="rr-example-tag">Cursor</span>
       </article>
       <article class="rr-card">
         <div class="rr-icon-badge mb-4"><span class="material-symbols-outlined">auto_awesome</span></div>
         <h3 class="rr-h3 mb-2">DeepWiki</h3>
-        <p class="text-sm text-gray-600 leading-relaxed mb-2">Repository ke liye AI-generated documentation aur explanations banata hai — naye contributors ke liye onboarding easy ho jaati hai.</p>
+        <p class="text-sm text-gray-600 leading-relaxed mb-2">Generates AI-written documentation and Q&amp;A for a repository to speed up onboarding on unfamiliar codebases.</p>
         <span class="rr-example-tag">AI docs</span> <span class="rr-example-tag">Onboarding</span>
       </article>
       <article class="rr-card">
         <div class="rr-icon-badge mb-4"><span class="material-symbols-outlined">account_tree</span></div>
         <h3 class="rr-h3 mb-2">Gitingest</h3>
-        <p class="text-sm text-gray-600 leading-relaxed mb-2">Poori repository ka directory structure aur file content ek clean, LLM-friendly text format mein deta hai.</p>
+        <p class="text-sm text-gray-600 leading-relaxed mb-2">Produces a clean, LLM-ready text digest combining the directory tree and included file contents.</p>
         <span class="rr-example-tag">Directory tree</span> <span class="rr-example-tag">LLM-friendly</span>
       </article>
       <article class="rr-card">
         <div class="rr-icon-badge mb-4"><span class="material-symbols-outlined">visibility</span></div>
         <h3 class="rr-h3 mb-2">UIthub</h3>
-        <p class="text-sm text-gray-600 leading-relaxed mb-2">Repository ko ek alternate, navigation-friendly view mein present karta hai — bade codebases browse karne ke liye handy.</p>
+        <p class="text-sm text-gray-600 leading-relaxed mb-2">Presents a filterable, combined view of repository files for quickly selecting LLM context.</p>
         <span class="rr-example-tag">Alt viewer</span> <span class="rr-example-tag">Navigation</span>
       </article>
     </div>
@@ -803,32 +802,32 @@
       <article class="rr-card">
         <div class="rr-icon-badge mb-4"><span class="material-symbols-outlined">smart_toy</span></div>
         <h3 class="rr-h3 mb-2">AI Developers</h3>
-        <p class="text-sm text-gray-600 leading-relaxed">Jab aap Claude ya Cursor jaise assistants ke saath kaam karte ho aur unhe kisi specific repository ka live context dena chahte ho, GitMCP route sabse tez raasta hai. Ek click mein MCP server URL mil jaata hai jise aap directly apne AI tool ki settings mein daal sakte ho, bina manual configuration likhe.</p>
+        <p class="text-sm text-gray-600 leading-relaxed">Give assistants like Claude or Cursor live repository context via GitMCP. Generate the MCP server URL in one click and paste it into your client settings without manually rewriting paths.</p>
       </article>
       <article class="rr-card">
         <div class="rr-icon-badge mb-4"><span class="material-symbols-outlined">diversity_3</span></div>
         <h3 class="rr-h3 mb-2">Open Source Contributors</h3>
-        <p class="text-sm text-gray-600 leading-relaxed">Naye open-source project mein contribute karne se pehle codebase samajhna sabse bada hurdle hota hai. DeepWiki ya Gitingest route se aap architecture, folder structure aur key files ka overview minutes mein pa sakte ho, hours nahi.</p>
+        <p class="text-sm text-gray-600 leading-relaxed">Before opening a pull request on a new project, use the built-in File Explorer, DeepWiki, or Gitingest to map out folders, manifests, and key source files in minutes.</p>
       </article>
       <article class="rr-card">
         <div class="rr-icon-badge mb-4"><span class="material-symbols-outlined">school</span></div>
         <h3 class="rr-h3 mb-2">Students</h3>
-        <p class="text-sm text-gray-600 leading-relaxed">Real-world codebases padhna best learning method hai. Students UIthub ya Gitingest ka use karke production-grade projects ko structured, readable format mein explore kar sakte hain — bina local setup ke jhanjhat ke.</p>
+        <p class="text-sm text-gray-600 leading-relaxed">Reading real-world codebases is one of the fastest ways to learn. Browse project structure and readable text previews directly in the browser without cloning locally.</p>
       </article>
       <article class="rr-card">
         <div class="rr-icon-badge mb-4"><span class="material-symbols-outlined">science</span></div>
         <h3 class="rr-h3 mb-2">Researchers</h3>
-        <p class="text-sm text-gray-600 leading-relaxed">Academic ya industry researchers jo multiple repositories compare kar rahe hain, unke liye Gitingest ka text export particularly useful hai — poora codebase ek single, searchable document ban jaata hai jo notes aur citations ke saath easily manage ho sakta hai.</p>
+        <p class="text-sm text-gray-600 leading-relaxed">Compare public repository metadata side by side or export a scoped text digest for searchable note-taking and technical review.</p>
       </article>
       <article class="rr-card">
         <div class="rr-icon-badge mb-4"><span class="material-symbols-outlined">rate_review</span></div>
         <h3 class="rr-h3 mb-2">Code Review</h3>
-        <p class="text-sm text-gray-600 leading-relaxed">Bade pull requests ya unfamiliar repos review karte waqt UIthub ka enhanced view aur DeepWiki ke explanations context switching kam karte hain, jisse reviewer jaldi aur confidently feedback de sakta hai.</p>
+        <p class="text-sm text-gray-600 leading-relaxed">When reviewing branches, tags, or unfamiliar repositories, combine Compare &amp; Changes with Architecture Evidence and DeepWiki summaries to orient faster.</p>
       </article>
       <article class="rr-card">
         <div class="rr-icon-badge mb-4"><span class="material-symbols-outlined">travel_explore</span></div>
         <h3 class="rr-h3 mb-2">Learning New Repositories</h3>
-        <p class="text-sm text-gray-600 leading-relaxed">Naye team mein join karne par ya kisi legacy project ko inherit karne par, Repo Router se aap turant sabse relevant format (docs, structure, ya AI-queryable context) select karke onboarding time significantly kam kar sakte ho.</p>
+        <p class="text-sm text-gray-600 leading-relaxed">Joining a new team or inheriting a project? Jump between the file tree, health signals, docs, and AI-ready exports from one URL.</p>
       </article>
     </div>
   </div>
@@ -839,7 +838,7 @@
   <div class="rr-wrap rr-section">
     <span class="rr-eyebrow">In-Depth Guide</span>
     <h2 class="rr-h2 mt-3 mb-2" id="guide-heading">Additional references: MCP and external tools</h2>
-    <p class="rr-lede mb-10">Repo Router, Model Context Protocol aur AI coding workflows ko samajhne ke liye ek complete, practical reference.</p>
+    <p class="rr-lede mb-10">A practical reference for Repo Router, the Model Context Protocol, and repository-understanding workflows.</p>
 
     <div class="rr-guide-inner">
       <aside class="rr-toc" aria-label="Guide contents">
@@ -862,24 +861,24 @@
       <article class="rr-article">
 
         <h2 id="g-what-is-rr">What is Repo Router?</h2>
-        <p>Repo Router ek chhota, focused utility hai jiska ek hi kaam hai: kisi bhi <code>github.com</code> repository URL ko us format mein convert karna jo aapko chahiye — chaahe woh AI assistant ke liye query-able MCP server ho, human-readable AI documentation ho, plain-text directory export ho, ya ek alternate browsing experience ho. Yeh ek "URL router" hai, koi hosting service nahi — aapka code kahin bhi upload nahi hota, sirf link ka format badalta hai.</p>
-        <p>Idea simple hai: developers roz-roz manually <code>github.com</code> ko <code>gitmcp.io</code>, <code>deepwiki.com</code>, <code>gitingest.com</code> ya <code>uithub.com</code> se replace karte hain. Yeh chhota, repetitive task hai jo automate ho sakta hai — aur Repo Router bilkul yehi karta hai, bina kisi backend ya tracking ke.</p>
+        <p>Repo Router is an independent web tool for exploring public <code>github.com</code> repositories in the browser. Beyond browsing file trees, filtering filenames and extensions, comparing branches, and inspecting maintenance signals, it converts GitHub URLs into optional destinations such as GitMCP, DeepWiki, Gitingest, and UIthub.</p>
+        <p>Instead of manually rewriting <code>github.com</code> to <code>gitmcp.io</code>, <code>deepwiki.com</code>, <code>gitingest.com</code>, or <code>uithub.com</code>, you paste one link and launch the view you need.</p>
 
         <h2 id="g-what-is-gitmcp">What is GitMCP?</h2>
-        <p>GitMCP ek service hai jo kisi bhi public GitHub repository ko turant ek Model Context Protocol (MCP) server mein expose kar deta hai. Iska matlab hai ki aap koi extra setup, hosting, ya code changes kiye bina apni repository ko AI assistants ke liye "queryable" bana sakte ho. Jab aap GitMCP URL ko apne AI tool (jaise Claude Desktop ya Cursor) mein connector ke roop mein add karte ho, tool us repository ki files, structure aur content ko real-time mein reference kar sakta hai.</p>
-        <p>Yeh especially useful hota hai un repositories ke liye jinki documentation kam hai ya jo actively evolve ho rahi hain — kyunki AI assistant ko hamesha latest source of truth milta hai, kisi purani training data pe depend nahi karna padta.</p>
+        <p>GitMCP exposes a public GitHub repository as a remote Model Context Protocol (MCP) server without local installation or API keys. When you add a GitMCP URL to an MCP-compatible client such as Claude Desktop or Cursor, the assistant can search documentation and code on demand.</p>
+        <p>It is especially helpful for actively evolving or niche libraries whose APIs may have changed after a model&rsquo;s training cutoff.</p>
 
         <h2 id="g-what-is-mcp">What is Model Context Protocol (MCP)?</h2>
-        <p>Model Context Protocol (MCP) ek open standard hai jo define karta hai ki AI models external tools, data sources aur services ke saath structured tarike se kaise interact karein. Isse pehle, har AI tool integration ko custom, one-off code likhna padta tha. MCP ek common "language" provide karta hai jisse koi bhi tool ya data source ek consistent interface ke through AI assistants ko available ho sake.</p>
-        <p>Practically, MCP servers "resources" (jaise files ya documents) aur "tools" (jaise search ya query functions) expose karte hain, jinhe koi bhi MCP-compatible client — chahe woh chat assistant ho ya code editor — discover aur use kar sakta hai.</p>
+        <p>The Model Context Protocol (MCP) is an open standard defining how AI applications connect to external tools, documentation, and data sources through a consistent interface rather than bespoke one-off integrations.</p>
+        <p>MCP servers expose resources (readable files or documents) and tools (searchable actions) that any compatible editor or chat client can discover and invoke.</p>
         <div class="rr-callout">
           <span class="rr-callout-label">Simple analogy</span>
-          MCP ko ek "USB-C port" ki tarah socho — jaise ek single physical connector alag-alag devices ko ek standard tarike se jodta hai, MCP alag-alag AI models ko alag-alag tools aur data sources se ek standard tarike se jodta hai.
+          Think of MCP like a USB-C port: just as one standard connector links different devices, MCP lets different AI assistants connect to different tools and repositories using one shared protocol.
         </div>
 
         <h2 id="g-claude-mcp">How Claude uses MCP</h2>
-        <p>Claude jaise assistants MCP ko ek connector layer ki tarah use karte hain. Jab koi MCP server (jaise GitMCP se generate hua) Claude ke saath connect kiya jaata hai, Claude us server ke exposed tools ko "dekh" sakta hai aur zaroorat padne par unhe call kar sakta hai — jaise "is repository mein authentication logic kahan hai" jaisa sawaal poochne par relevant files search karna.</p>
-        <p>Isse jawaab zyada accurate aur grounded hote hain, kyunki Claude sirf apni training memory pe depend nahi karta — woh actual, current repository content reference kar raha hota hai.</p>
+        <p>Assistants like Claude treat MCP servers as connected tools. Once a server such as GitMCP is configured, Claude can discover its search tools and call them when needed&mdash;for example, locating where authentication is configured inside a repository.</p>
+        <p>Answers are grounded in retrieved documentation and source snippets rather than relying solely on training memory.</p>
         <div class="rr-diagram" role="img" aria-label="Diagram showing Claude connecting to an MCP server which reads a GitHub repository">
           <span class="rr-diagram-box">Claude / Cursor</span>
           <span class="rr-diagram-arrow">⇄</span>
@@ -889,44 +888,44 @@
         </div>
 
         <h2 id="g-why-context">Why AI coding tools need repository context</h2>
-        <p>Language models ki training data ek fixed point tak hi hoti hai — matlab naye libraries, updated APIs, ya aapka khud ka private/recent code unhe pata nahi hota. Bina live context ke, AI assistant purani ya generic suggestions de sakta hai jo aapke actual codebase se match nahi karti.</p>
-        <p>Repository context dene se — chahe MCP ke through ho ya ek flat text export ke through — assistant ko yeh milta hai:</p>
+        <p>Language models have a fixed training cutoff, so they can miss recent releases, renamed APIs, or project-specific conventions. Without current context, suggestions often fall back to outdated patterns.</p>
+        <p>Providing repository context&mdash;either live through MCP or as a filtered text digest&mdash;gives the assistant:</p>
         <ul>
-          <li>Aapke project ki actual folder structure aur naming conventions</li>
-          <li>Real function signatures, types aur dependencies</li>
-          <li>Project-specific patterns jo generic training data mein nahi hote</li>
-          <li>Latest changes jo abhi hui hon, training cutoff ke baad</li>
+          <li>Actual folder structure and naming conventions</li>
+          <li>Real function signatures, types, and dependencies</li>
+          <li>Project-specific patterns that do not appear in generic training data</li>
+          <li>Recent changes published after the model&rsquo;s training cutoff</li>
         </ul>
 
         <h2 id="g-gitmcp-vs-deepwiki">GitMCP vs DeepWiki</h2>
-        <p>Dono tools AI ko repository samajhne mein madad karte hain, lekin different tareeke se. GitMCP ek <strong>live, query-based</strong> connection banata hai — AI assistant tool call karke specific information fetch karta hai, jab zaroorat ho. DeepWiki iske ulta, ek <strong>pre-generated, human-readable documentation</strong> layer banata hai jise koi bhi (AI ya insaan) directly padh sakta hai.</p>
-        <p>Simple rule: agar aapko apne AI coding assistant ko ek repository se directly "connect" karna hai, GitMCP better fit hai. Agar aapko khud (ya kisi naye contributor ko) ek unfamiliar project explain karna hai, DeepWiki zyada useful hoga.</p>
+        <p>Both help make a repository understandable, but in different ways. GitMCP provides a <strong>live, query-based</strong> connection where an AI assistant fetches documentation and code snippets per question. DeepWiki produces a <strong>generated, readable wiki</strong> with architecture overviews and Q&amp;A for humans.</p>
+        <p>Rule of thumb: choose GitMCP when connecting an AI editor or chat assistant; choose DeepWiki when onboarding yourself onto an unfamiliar codebase.</p>
 
         <h2 id="g-deepwiki-vs-gitingest">DeepWiki vs Gitingest</h2>
-        <p>DeepWiki aur Gitingest dono documentation-adjacent hain, lekin output ka format alag hai. DeepWiki narrative explanations aur summaries generate karta hai — jaise koi guide likh raha ho. Gitingest iske vipreet, poori repository ka raw structure aur file content ek single, structured text block mein deta hai, jise directly kisi LLM prompt mein paste kiya ja sake.</p>
-        <p>Agar aapko explanation chahiye, DeepWiki choose karo. Agar aapko raw, complete context chahiye jo aap khud kisi prompt mein feed karna chahte ho, Gitingest choose karo.</p>
+        <p>DeepWiki outputs narrative documentation, component pages, and explanations. Gitingest outputs a single plain-text digest containing the directory tree and the contents of included files, ready to paste into an LLM prompt.</p>
+        <p>Pick DeepWiki when you want a guided explanation; pick Gitingest when you want direct control over the raw code slice you pass to a model.</p>
 
         <h2 id="g-docs-practices">Repository documentation best practices</h2>
-        <p>Chahe aap in AI tools ka use karein ya nahi, kuch documentation practices har repository ke liye helpful hote hain:</p>
+        <p>Clear documentation improves both human onboarding and automated repository tools:</p>
         <ol>
-          <li>Ek clear, up-to-date <code>README.md</code> maintain karo jisme project ka purpose, setup steps aur folder overview ho.</li>
-          <li>Consistent naming conventions use karo, taaki structure predictable rahe — AI aur insaan dono ke liye.</li>
-          <li>Large files ya generated assets ko <code>.gitignore</code> mein rakho, taaki text-export tools noise skip kar sakein.</li>
-          <li>Important architectural decisions ko inline comments ya ek <code>docs/</code> folder mein record karo.</li>
+          <li>Maintain an accurate <code>README.md</code> covering purpose, setup steps, and top-level folders.</li>
+          <li>Use predictable directory and file naming conventions so structure is easy to scan.</li>
+          <li>List build artifacts and generated assets in <code>.gitignore</code> to keep text digests focused.</li>
+          <li>Document major design decisions inside <code>ARCHITECTURE.md</code> or a <code>docs/</code> folder.</li>
         </ol>
 
         <h2 id="g-benefits">Benefits for AI Developers</h2>
-        <p>AI-assisted development karne wale developers ke liye, repository ko easily "AI-consumable" banana ek real productivity lever hai. Isse code review faster hota hai, onboarding time kam hota hai, aur AI-generated suggestions repository ke actual conventions ke saath better align hote hain — jisse manual correction ki zaroorat kam padti hai.</p>
+        <p>Making a repository easy to explore reduces onboarding time, speeds up code review, and helps AI-generated changes match the project&rsquo;s real conventions instead of inventing APIs.</p>
 
         <h2 id="g-security">Security and Privacy</h2>
         <div class="rr-callout rr-callout-warm">
           <span class="rr-callout-label">Important</span>
-          Repo Router sirf URL format badalta hai. Yeh aapki repository ka code kabhi fetch, store, ya upload nahi karta. Actual content access — aur uski security/permissions — poori tarah destination service (GitMCP, DeepWiki, Gitingest, UIthub) aur GitHub ke access controls par depend karta hai.
+          URL conversion happens inside your browser. The built-in Explorer fetches public repository metadata, file trees, and selected text previews directly from GitHub&rsquo;s API, and optional Workspace bookmarks/notes stay in browser <code>localStorage</code> unless exported. Integrated DeepWiki, GitMCP, and GitDiagram views forward public repository identifiers and queries to those providers through read-only server relays.
         </div>
-        <p>Private repositories ke liye, aapko destination site par unke instructions ke mutabik authenticate karna hoga — Repo Router iska koi hissa nahi hai aur na hi kisi credential ko handle karta hai.</p>
+        <p>Do not submit private repository names, secrets, credentials, or confidential code. Read the <a href="/privacy-policy/">Privacy Policy</a> before using external integrations.</p>
 
         <h2 id="g-architecture">Explorer architecture</h2>
-        <p>Repo Router poori tarah client-side chalta hai. Jab aap ek URL paste karte ho, JavaScript locally us string ko parse karta hai (owner aur repo name nikaal ke), phir select ki gayi destination ke pattern ke hisaab se naya URL construct karta hai. Yeh process milliseconds mein hota hai kyunki koi network round-trip involved nahi hota is step ke liye.</p>
+        <p>URL rewriting parses the GitHub owner and repository name locally in JavaScript and builds the destination address with zero network round-trips:</p>
         <div class="rr-code">// Simplified transformation logic
 const [ , owner, repo ] = url.match(/github\.com\/([^/]+)\/([^/]+)/);
 const destinations = {
@@ -937,16 +936,16 @@ const destinations = {
 };</div>
 
         <h2 id="g-workflows">Common workflows</h2>
-        <p>Kuch typical tareeke jisse developers Repo Router use karte hain:</p>
+        <p>Typical ways developers use Repo Router:</p>
         <ul>
-          <li><strong>Quick AI connect:</strong> Ek naye repository ke liye MCP link generate karo aur seedha Claude Desktop settings mein paste karo.</li>
-          <li><strong>Pre-review skim:</strong> Kisi bade PR ko review karne se pehle UIthub mein poora structure jaldi scan karo.</li>
-          <li><strong>Prompt feeding:</strong> Gitingest se poori repo text nikaal ke ek single LLM prompt mein paste karo, jab context window bada ho.</li>
-          <li><strong>Fast onboarding:</strong> Kisi naye project mein join karte waqt DeepWiki se pehle high-level overview padho.</li>
+          <li><strong>Quick AI connect:</strong> generate a GitMCP URL and add it to Cursor or Claude Desktop.</li>
+          <li><strong>Pre-review skim:</strong> filter paths and inspect manifests before reviewing a large pull request.</li>
+          <li><strong>Prompt feeding:</strong> create a scoped text digest with Gitingest or UIthub for a single focused prompt.</li>
+          <li><strong>Fast onboarding:</strong> read a DeepWiki overview and verify cited source files in the Explorer.</li>
         </ul>
 
         <h2 id="g-best-practices">Best practices for exploring third-party repositories</h2>
-        <p>In tools ka best use tab hota hai jab aap sahi tool ko sahi task ke liye choose karo — jaisa comparison table upar dikhaya gaya hai. Bade repositories ke liye, agar poora Gitingest export context window se bada ho jaaye, toh relevant sub-folders pe focus karna better rehta hai. Aur AI-generated explanations (DeepWiki se) ko hamesha original source code ke saath cross-check karna acchi practice hai, kyunki AI summaries occasionally galat ho sakti hain.</p>
+        <p>Match the tool to the task: filter down to relevant subfolders before exporting large repos into an LLM prompt, and always cross-check AI-generated explanations (such as DeepWiki pages or third-party architecture diagrams) against the actual source files.</p>
 
       </article>
     </div>
@@ -957,7 +956,7 @@ const destinations = {
 <section aria-labelledby="examples-heading" class="rr-section">
   <div class="rr-wrap">
     <span class="rr-eyebrow">Examples</span>
-    <h2 class="rr-h2 mt-3 mb-10" id="examples-heading">Kuch example transformations</h2>
+    <h2 class="rr-h2 mt-3 mb-10" id="examples-heading">Example URL transformations</h2>
     <div class="rr-grid-2">
       <div class="rr-example"><span class="rr-example-tag mb-2" style="display:inline-block;">MCP Server</span>
         <div class="rr-example-row"><span class="rr-example-from">github.com/vercel/next.js</span><span>→</span><span class="rr-example-to">gitmcp.io/vercel/next.js</span></div>
@@ -997,43 +996,43 @@ const destinations = {
 <section aria-labelledby="faq-heading" class="rr-section rr-section-tight" id="faq">
   <div class="rr-wrap" style="max-width:46rem;">
     <span class="rr-eyebrow">FAQ</span>
-    <h2 class="rr-h2 mt-3 mb-8" id="faq-heading">Aksar Puche Jaane Wale Sawaal</h2>
+    <h2 class="rr-h2 mt-3 mb-8" id="faq-heading">Frequently Asked Questions</h2>
 
-    <div class="rr-faq-cat">Tool ke baare mein</div>
+    <div class="rr-faq-cat">About the tool</div>
     <div class="space-y-3">
-      <details class="border-[2px] border-ink-black rounded-lg bg-white p-4 open:shadow-[4px_4px_0px_0px_rgba(17,24,39,1)] transition-all"><summary class="font-bold cursor-pointer list-none">Repo Router free hai kya, koi signup chahiye?</summary><p class="text-gray-700 mt-3 leading-relaxed">Haan, Repo Router bilkul free hai aur koi signup ya login nahi chahiye. GitHub link paste karo aur Repo Router par files, digest aur docs explore karo.</p></details>
-      <details class="border-[2px] border-ink-black rounded-lg bg-white p-4 open:shadow-[4px_4px_0px_0px_rgba(17,24,39,1)] transition-all"><summary class="font-bold cursor-pointer list-none">Kya mera code kahin upload ya store hota hai?</summary><p class="text-gray-700 mt-3 leading-relaxed">Nahi. Public repository files GitHub API se load hote hain; integrated docs queries Netlify ke through providers ko forward hoti hain. Details privacy policy mein hain.</p></details>
-      <details class="border-[2px] border-ink-black rounded-lg bg-white p-4 open:shadow-[4px_4px_0px_0px_rgba(17,24,39,1)] transition-all"><summary class="font-bold cursor-pointer list-none">Kya Repo Router browser-only tool hai?</summary><p class="text-gray-700 mt-3 leading-relaxed">URL conversion browser mein hota hai; repository explorer GitHub API aur integrated docs Netlify Functions use karte hain.</p></details>
-      <details class="border-[2px] border-ink-black rounded-lg bg-white p-4 open:shadow-[4px_4px_0px_0px_rgba(17,24,39,1)] transition-all"><summary class="font-bold cursor-pointer list-none">Kya Repo Router paid hai ya iska koi pricing plan hai?</summary><p class="text-gray-700 mt-3 leading-relaxed">Nahi, Repo Router poori tarah free hai aur iska koi pricing tier nahi hai. Destination services ki apni alag terms ho sakti hain.</p></details>
-      <details class="border-[2px] border-ink-black rounded-lg bg-white p-4 open:shadow-[4px_4px_0px_0px_rgba(17,24,39,1)] transition-all"><summary class="font-bold cursor-pointer list-none">Kya Repo Router open source hai?</summary><p class="text-gray-700 mt-3 leading-relaxed">Repo Router ka source code GitHub par available hai (footer mein link diya gaya hai), taaki koi bhi developer code review kar sake ya contribute kar sake.</p></details>
-      <details class="border-[2px] border-ink-black rounded-lg bg-white p-4 open:shadow-[4px_4px_0px_0px_rgba(17,24,39,1)] transition-all"><summary class="font-bold cursor-pointer list-none">Kya Repo Router ka koi API hai?</summary><p class="text-gray-700 mt-3 leading-relaxed">Repo Router ka public developer API nahi hai. Site GitHub API aur internal read-only docs endpoints use karti hai.</p></details>
-      <details class="border-[2px] border-ink-black rounded-lg bg-white p-4 open:shadow-[4px_4px_0px_0px_rgba(17,24,39,1)] transition-all"><summary class="font-bold cursor-pointer list-none">README badge kya hota hai aur kaise use karein?</summary><p class="text-gray-700 mt-3 leading-relaxed">Jab aap koi valid GitHub repo paste karte ho, Repo Router ek markdown badge snippet generate karta hai. Use apne repo ke README mein paste karo — badge click karne pe seedha Repo Router pe aa jaate hain, repo pre-filled ke saath.</p></details>
+      <details class="border-[2px] border-ink-black rounded-lg bg-white p-4 open:shadow-[4px_4px_0px_0px_rgba(17,24,39,1)] transition-all"><summary class="font-bold cursor-pointer list-none">Is Repo Router free, and do I need an account?</summary><p class="text-gray-700 mt-3 leading-relaxed">Yes. Repo Router is free with no signup or login required. Paste any public GitHub URL to browse files, generate a digest, compare repositories, or open documentation tools.</p></details>
+      <details class="border-[2px] border-ink-black rounded-lg bg-white p-4 open:shadow-[4px_4px_0px_0px_rgba(17,24,39,1)] transition-all"><summary class="font-bold cursor-pointer list-none">Is my code uploaded or stored anywhere?</summary><p class="text-gray-700 mt-3 leading-relaxed">No repository code is stored on Repo Router servers. The browser Explorer loads public repository data from GitHub&rsquo;s API, optional Workspace notes stay in browser localStorage unless exported, and DeepWiki, GitMCP, or GitDiagram requests forward public repository identifiers and queries to those providers through server relays.</p></details>
+      <details class="border-[2px] border-ink-black rounded-lg bg-white p-4 open:shadow-[4px_4px_0px_0px_rgba(17,24,39,1)] transition-all"><summary class="font-bold cursor-pointer list-none">Is Repo Router a browser-only tool?</summary><p class="text-gray-700 mt-3 leading-relaxed">URL conversion runs completely in the browser. The Explorer calls GitHub&rsquo;s public API directly, while integrated DeepWiki, GitMCP, and GitDiagram views use lightweight server relays.</p></details>
+      <details class="border-[2px] border-ink-black rounded-lg bg-white p-4 open:shadow-[4px_4px_0px_0px_rgba(17,24,39,1)] transition-all"><summary class="font-bold cursor-pointer list-none">Does Repo Router have a paid plan?</summary><p class="text-gray-700 mt-3 leading-relaxed">No. Repo Router is completely free with no pricing tiers. External destination services may have their own terms and limits.</p></details>
+      <details class="border-[2px] border-ink-black rounded-lg bg-white p-4 open:shadow-[4px_4px_0px_0px_rgba(17,24,39,1)] transition-all"><summary class="font-bold cursor-pointer list-none">Is Repo Router open source?</summary><p class="text-gray-700 mt-3 leading-relaxed">Yes, Repo Router&rsquo;s source code is published publicly on GitHub so developers can inspect how it works or suggest improvements.</p></details>
+      <details class="border-[2px] border-ink-black rounded-lg bg-white p-4 open:shadow-[4px_4px_0px_0px_rgba(17,24,39,1)] transition-all"><summary class="font-bold cursor-pointer list-none">Does Repo Router offer a public API?</summary><p class="text-gray-700 mt-3 leading-relaxed">No. Repo Router does not expose a public developer API; it uses GitHub&rsquo;s public API and internal read-only endpoints for integrated documentation views.</p></details>
+      <details class="border-[2px] border-ink-black rounded-lg bg-white p-4 open:shadow-[4px_4px_0px_0px_rgba(17,24,39,1)] transition-all"><summary class="font-bold cursor-pointer list-none">What is the README badge and how do I use it?</summary><p class="text-gray-700 mt-3 leading-relaxed">When you enter a valid GitHub repository URL, Repo Router generates a Markdown badge snippet. Paste it into your README to link directly back to your repository pre-filled in Repo Router.</p></details>
     </div>
 
     <div class="rr-faq-cat">GitMCP, DeepWiki, Gitingest &amp; UIthub</div>
     <div class="space-y-3">
-      <details class="border-[2px] border-ink-black rounded-lg bg-white p-4 open:shadow-[4px_4px_0px_0px_rgba(17,24,39,1)] transition-all"><summary class="font-bold cursor-pointer list-none">GitMCP kya hota hai?</summary><p class="text-gray-700 mt-3 leading-relaxed">GitMCP ek free service hai jo kisi bhi public GitHub repo ko ek Model Context Protocol (MCP) server mein badal deta hai, taaki Claude, Cursor jaise AI tools us repo ko directly samajh sakein aur reference de sakein.</p></details>
-      <details class="border-[2px] border-ink-black rounded-lg bg-white p-4 open:shadow-[4px_4px_0px_0px_rgba(17,24,39,1)] transition-all"><summary class="font-bold cursor-pointer list-none">Gitingest se kya milta hai?</summary><p class="text-gray-700 mt-3 leading-relaxed">Gitingest aapke repo ka clean directory structure aur file content ek readable, LLM-friendly text format mein generate karta hai, jisse poora codebase samajhna easy ho jaata hai.</p></details>
-      <details class="border-[2px] border-ink-black rounded-lg bg-white p-4 open:shadow-[4px_4px_0px_0px_rgba(17,24,39,1)] transition-all"><summary class="font-bold cursor-pointer list-none">DeepWiki kya karta hai?</summary><p class="text-gray-700 mt-3 leading-relaxed">DeepWiki kisi bhi public repository ke liye AI-generated documentation aur explanations banata hai, jisse naye contributors codebase ko jaldi samajh sakein.</p></details>
-      <details class="border-[2px] border-ink-black rounded-lg bg-white p-4 open:shadow-[4px_4px_0px_0px_rgba(17,24,39,1)] transition-all"><summary class="font-bold cursor-pointer list-none">UIthub kis liye useful hai?</summary><p class="text-gray-700 mt-3 leading-relaxed">UIthub repository ko ek alternate, LLM-context-friendly view mein present karta hai, jo bade codebases ko browse aur samajhne mein madad karta hai.</p></details>
-      <details class="border-[2px] border-ink-black rounded-lg bg-white p-4 open:shadow-[4px_4px_0px_0px_rgba(17,24,39,1)] transition-all"><summary class="font-bold cursor-pointer list-none">MCP Integration aur Directory Structure mein kya difference hai?</summary><p class="text-gray-700 mt-3 leading-relaxed">MCP Integration (gitmcp.io) AI assistants ke liye hai jo repo ko tool ke through query karna chahte hain. Directory Structure (gitingest.com) un logo ke liye hai jo jaldi se repo ka layout samajhna chahte hain.</p></details>
+      <details class="border-[2px] border-ink-black rounded-lg bg-white p-4 open:shadow-[4px_4px_0px_0px_rgba(17,24,39,1)] transition-all"><summary class="font-bold cursor-pointer list-none">What is GitMCP?</summary><p class="text-gray-700 mt-3 leading-relaxed">GitMCP is a free remote service that turns public GitHub repositories into Model Context Protocol (MCP) servers so AI assistants like Claude and Cursor can search live repository docs and code.</p></details>
+      <details class="border-[2px] border-ink-black rounded-lg bg-white p-4 open:shadow-[4px_4px_0px_0px_rgba(17,24,39,1)] transition-all"><summary class="font-bold cursor-pointer list-none">What does Gitingest provide?</summary><p class="text-gray-700 mt-3 leading-relaxed">Gitingest converts a public GitHub repository into a clean, prompt-ready text digest combining the directory tree and selected file contents.</p></details>
+      <details class="border-[2px] border-ink-black rounded-lg bg-white p-4 open:shadow-[4px_4px_0px_0px_rgba(17,24,39,1)] transition-all"><summary class="font-bold cursor-pointer list-none">What does DeepWiki do?</summary><p class="text-gray-700 mt-3 leading-relaxed">DeepWiki generates an AI-assisted wiki with architecture overviews, component summaries, and repository Q&amp;A to help developers understand unfamiliar projects.</p></details>
+      <details class="border-[2px] border-ink-black rounded-lg bg-white p-4 open:shadow-[4px_4px_0px_0px_rgba(17,24,39,1)] transition-all"><summary class="font-bold cursor-pointer list-none">What is UIthub useful for?</summary><p class="text-gray-700 mt-3 leading-relaxed">UIthub presents a repository&rsquo;s files in a filterable, combined view so you can pick specific folders or file types to copy as LLM context.</p></details>
+      <details class="border-[2px] border-ink-black rounded-lg bg-white p-4 open:shadow-[4px_4px_0px_0px_rgba(17,24,39,1)] transition-all"><summary class="font-bold cursor-pointer list-none">What is the difference between MCP Integration and Dir Tree?</summary><p class="text-gray-700 mt-3 leading-relaxed">MCP Integration (gitmcp.io) lets AI assistants query a repository on demand via tools. Dir Tree (gitingest.com) produces a one-time text snapshot of the repository structure and code.</p></details>
     </div>
 
     <div class="rr-faq-cat">Claude, Cursor &amp; MCP</div>
     <div class="space-y-3">
-      <details class="border-[2px] border-ink-black rounded-lg bg-white p-4 open:shadow-[4px_4px_0px_0px_rgba(17,24,39,1)] transition-all"><summary class="font-bold cursor-pointer list-none">Model Context Protocol (MCP) kya hai?</summary><p class="text-gray-700 mt-3 leading-relaxed">MCP ek open protocol hai jo AI assistants ko external tools, data sources aur documentation ke saath structured tarike se connect karne deta hai, taaki assistant sirf training data pe depend na rahe.</p></details>
-      <details class="border-[2px] border-ink-black rounded-lg bg-white p-4 open:shadow-[4px_4px_0px_0px_rgba(17,24,39,1)] transition-all"><summary class="font-bold cursor-pointer list-none">Claude MCP ka use kaise karta hai?</summary><p class="text-gray-700 mt-3 leading-relaxed">Claude jaise assistants MCP servers ko tools ke roop mein connect kar sakte hain, jisse woh live repository content query kar sakein aur zyada accurate, up-to-date jawaab de sakein.</p></details>
-      <details class="border-[2px] border-ink-black rounded-lg bg-white p-4 open:shadow-[4px_4px_0px_0px_rgba(17,24,39,1)] transition-all"><summary class="font-bold cursor-pointer list-none">Cursor ke saath GitMCP kaise kaam karta hai?</summary><p class="text-gray-700 mt-3 leading-relaxed">Cursor mein aap GitMCP se generate hui MCP server URL ko apni AI tool settings mein add kar sakte hain, jisse Cursor us repository ka context directly access kar sake.</p></details>
+      <details class="border-[2px] border-ink-black rounded-lg bg-white p-4 open:shadow-[4px_4px_0px_0px_rgba(17,24,39,1)] transition-all"><summary class="font-bold cursor-pointer list-none">What is the Model Context Protocol (MCP)?</summary><p class="text-gray-700 mt-3 leading-relaxed">MCP is an open protocol that lets AI assistants connect to external tools, documentation, and data sources through a standard interface instead of relying only on training data.</p></details>
+      <details class="border-[2px] border-ink-black rounded-lg bg-white p-4 open:shadow-[4px_4px_0px_0px_rgba(17,24,39,1)] transition-all"><summary class="font-bold cursor-pointer list-none">How does Claude use MCP?</summary><p class="text-gray-700 mt-3 leading-relaxed">MCP-compatible assistants like Claude can connect to MCP servers such as GitMCP to search current repository documentation and reference real files when answering questions.</p></details>
+      <details class="border-[2px] border-ink-black rounded-lg bg-white p-4 open:shadow-[4px_4px_0px_0px_rgba(17,24,39,1)] transition-all"><summary class="font-bold cursor-pointer list-none">How does GitMCP work with Cursor?</summary><p class="text-gray-700 mt-3 leading-relaxed">Add the generated GitMCP URL to Cursor&rsquo;s MCP configuration file (.cursor/mcp.json) so its agent can consult current repository docs during coding tasks.</p></details>
     </div>
 
     <div class="rr-faq-cat">Privacy, Security &amp; Compatibility</div>
     <div class="space-y-3">
-      <details class="border-[2px] border-ink-black rounded-lg bg-white p-4 open:shadow-[4px_4px_0px_0px_rgba(17,24,39,1)] transition-all"><summary class="font-bold cursor-pointer list-none">Kya private repos ke saath kaam karega?</summary><p class="text-gray-700 mt-3 leading-relaxed">Built-in explorer aur docs public repositories ke liye hain. Private repositories ke liye provider ki documentation dekhein.</p></details>
-      <details class="border-[2px] border-ink-black rounded-lg bg-white p-4 open:shadow-[4px_4px_0px_0px_rgba(17,24,39,1)] transition-all"><summary class="font-bold cursor-pointer list-none">Kya Repo Router repo ka data collect karta hai?</summary><p class="text-gray-700 mt-3 leading-relaxed">Nahi, Repo Router sirf link ka format badalta hai. Koi analytics, code, ya personal data collect ya store nahi kiya jaata.</p></details>
-      <details class="border-[2px] border-ink-black rounded-lg bg-white p-4 open:shadow-[4px_4px_0px_0px_rgba(17,24,39,1)] transition-all"><summary class="font-bold cursor-pointer list-none">Kya Repo Router kisi bhi browser mein kaam karta hai?</summary><p class="text-gray-700 mt-3 leading-relaxed">Haan, Repo Router modern browsers (Chrome, Firefox, Edge, Safari) mein desktop aur mobile dono pe kaam karta hai.</p></details>
-      <details class="border-[2px] border-ink-black rounded-lg bg-white p-4 open:shadow-[4px_4px_0px_0px_rgba(17,24,39,1)] transition-all"><summary class="font-bold cursor-pointer list-none">Repo Router GitHub ke alawa aur platforms support karega?</summary><p class="text-gray-700 mt-3 leading-relaxed">Filhaal Repo Router sirf github.com repository links support karta hai. Future mein GitLab jaise platforms add karne ka plan ho sakta hai.</p></details>
-      <details class="border-[2px] border-ink-black rounded-lg bg-white p-4 open:shadow-[4px_4px_0px_0px_rgba(17,24,39,1)] transition-all"><summary class="font-bold cursor-pointer list-none">Repo Router kitna fast hai?</summary><p class="text-gray-700 mt-3 leading-relaxed">URL conversion instant hai; previews aur docs ke load times providers par depend karte hain.</p></details>
-      <details class="border-[2px] border-ink-black rounded-lg bg-white p-4 open:shadow-[4px_4px_0px_0px_rgba(17,24,39,1)] transition-all"><summary class="font-bold cursor-pointer list-none">Agar destination site embed na ho toh kya karein?</summary><p class="text-gray-700 mt-3 leading-relaxed">Kuch sites security reasons se iframe embedding block karti hain. Aise mein result panel ke "Open ↗" button se aap us site ko naye tab mein directly open kar sakte hain.</p></details>
+      <details class="border-[2px] border-ink-black rounded-lg bg-white p-4 open:shadow-[4px_4px_0px_0px_rgba(17,24,39,1)] transition-all"><summary class="font-bold cursor-pointer list-none">Does Repo Router work with private repositories?</summary><p class="text-gray-700 mt-3 leading-relaxed">The built-in Explorer and integrated documentation relays only support public GitHub repositories. Check each external provider&rsquo;s documentation for private repository options.</p></details>
+      <details class="border-[2px] border-ink-black rounded-lg bg-white p-4 open:shadow-[4px_4px_0px_0px_rgba(17,24,39,1)] transition-all"><summary class="font-bold cursor-pointer list-none">Does Repo Router collect personal or repository data?</summary><p class="text-gray-700 mt-3 leading-relaxed">URL routing stays in your browser and Workspace notes remain in localStorage unless exported. Integrated DeepWiki, GitMCP, and GitDiagram calls forward public repository identifiers and queries to those third-party providers. See the <a href="/privacy-policy/">Privacy Policy</a> for full details.</p></details>
+      <details class="border-[2px] border-ink-black rounded-lg bg-white p-4 open:shadow-[4px_4px_0px_0px_rgba(17,24,39,1)] transition-all"><summary class="font-bold cursor-pointer list-none">Does Repo Router work in every modern browser?</summary><p class="text-gray-700 mt-3 leading-relaxed">Yes. Repo Router works on desktop and mobile in modern browsers including Chrome, Firefox, Edge, and Safari.</p></details>
+      <details class="border-[2px] border-ink-black rounded-lg bg-white p-4 open:shadow-[4px_4px_0px_0px_rgba(17,24,39,1)] transition-all"><summary class="font-bold cursor-pointer list-none">Will Repo Router support platforms beyond GitHub?</summary><p class="text-gray-700 mt-3 leading-relaxed">Currently Repo Router only supports github.com repository URLs.</p></details>
+      <details class="border-[2px] border-ink-black rounded-lg bg-white p-4 open:shadow-[4px_4px_0px_0px_rgba(17,24,39,1)] transition-all"><summary class="font-bold cursor-pointer list-none">How fast is Repo Router?</summary><p class="text-gray-700 mt-3 leading-relaxed">URL conversion is instant in the browser. Explorer file loading and documentation responses depend on GitHub API and third-party provider response times.</p></details>
+      <details class="border-[2px] border-ink-black rounded-lg bg-white p-4 open:shadow-[4px_4px_0px_0px_rgba(17,24,39,1)] transition-all"><summary class="font-bold cursor-pointer list-none">What if a destination site does not load inside the preview?</summary><p class="text-gray-700 mt-3 leading-relaxed">Some external sites block iframe embedding for security reasons. Use the &ldquo;Open ↗&rdquo; button in the result bar to launch the destination directly in a new tab.</p></details>
     </div>
   </div>
 </section>
@@ -1062,7 +1061,7 @@ const destinations = {
   <div class="rr-wrap">
     <div class="rr-cta">
       <h2 class="rr-h2 mb-3" id="cta-heading">Start Exploring GitHub Repositories Smarter</h2>
-      <p class="rr-lede mx-auto mb-8">Ek link paste karo, sahi format choose karo, aur turant apne AI workflow mein wapas aa jao.</p>
+      <p class="rr-lede mx-auto mb-8">Paste one public GitHub URL, pick the view you need, and get straight back to exploring or coding.</p>
       <div class="rr-hero-ctas" style="margin-bottom:0;">
         <a class="rr-btn-primary" href="#tool">Try Repo Router</a>
         <a class="rr-btn-secondary" href="https://github.com" rel="noopener noreferrer" target="_blank">View GitHub</a>
@@ -1072,12 +1071,12 @@ const destinations = {
 </section>
 
 <section class="home-about" aria-labelledby="about-heading">
-  <h2 id="about-heading">Repo Router Kya Hai?</h2>
+  <h2 id="about-heading">What Is Repo Router?</h2>
   <p>
-    Agar aap ek developer ho aur roz <strong>GitHub</strong> repos explore karte ho, toh aapne already <code>gitmcp.io</code>, <code>gitingest.com</code>, <code>deepwiki.com</code> aur <code>uithub.com</code> ke baare mein suna hoga. Manually URL mein <code>github.com</code> ko replace karna thoda time-waste hai — isiliye <strong>Repo Router</strong> bana hai. Bas GitHub link paste karo aur files, digest, aur docs Repo Router ke andar explore karo. URL conversion browser mein hota hai; public repository files aur docs providers se load hote hain.
+    If you explore <strong>GitHub</strong> repositories every day, you have probably switched manually between <code>gitmcp.io</code>, <code>gitingest.com</code>, <code>deepwiki.com</code>, and <code>uithub.com</code>. <strong>Repo Router</strong> replaces that repetitive URL editing with one browser workspace to search files, inspect structure, compare branches and projects, and launch optional documentation tools.
   </p>
   <p>
-    <strong>MCP Server</strong> Claude, Cursor, ya kisi bhi AI coding assistant ke liye perfect hai. <strong>Dir Tree</strong> poora codebase LLM-friendly format mein deta hai. <strong>DeepWiki</strong> AI-generated documentation banata hai. <strong>UIthub</strong> ek alternate LLM-context viewer hai. Aur ab aap apne README mein ek badge bhi laga sakte ho jo directly yahan deep-link karta hai!
+    <strong>MCP Server</strong> connects AI assistants like Claude and Cursor to repository docs. <strong>Dir Tree</strong> opens a prompt-friendly text digest via Gitingest. <strong>DeepWiki</strong> generates AI-assisted wiki pages and Q&amp;A. <strong>UIthub</strong> offers a filterable file viewer for LLM context&mdash;and you can generate a Markdown README badge that deep-links directly back here.
   </p>
 
   <p>Learn more <a href="/about/">about the project</a>, read the <a href="/guides/how-to-use-repo-router/">full walkthrough</a> or check the <a href="/privacy-policy/">privacy policy</a>.</p>
@@ -1119,7 +1118,7 @@ const destinations = {
     </div>
     <div class="footer-bottom">
       <span>&copy; 2026 Repo Router. All rights reserved.</span>
-      <span>Site information reviewed: November 24, 2026</span>
+      <span>Site information reviewed: December 31, 2026</span>
     </div>
   </div>
 </footer>
